@@ -61,7 +61,7 @@ VE.esc=esc;VE.money=money;
 function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
 function business(s,id){return byId(s.businesses,id);}
 function program(s,id){return byId(s.programs,id);}
-function study(s,id){return byId(s.studies,id);}
+function study(s,id){return byId(s.studies,id);} VE.createProgram=function(businessId,opts){var s=VE.load();if(!business(s,businessId))throw new Error('No business with id "'+businessId+'".');var p={id:(opts&&opts.id)||uid('velo'),businessId:businessId,name:(opts&&opts.name)||'',inviteCode:(opts&&opts.inviteCode)||'',referralCode:(opts&&opts.referralCode)||'',rung:(opts&&opts.rung)||'internal',serviceChargeCents:(opts&&opts.serviceChargeCents!=null?opts.serviceChargeCents:0),status:'active',createdAt:new Date().toISOString(),touchpoints:(opts&&opts.touchpoints)||{calls:{system:'Samo',route:'',note:''},messages:{system:'AnswerGate',route:'',note:''}}};s.programs.push(p);VE.save(s);return p;};
 
 /* ---------- 1. INTAKE ---------- */
 VE.intake=function(name,url){
@@ -186,7 +186,7 @@ VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
   var dates=f.dates||'',ship=f.ship||'',route=f.route||'',fee=f.fee||'',cabins=f.cabinsFrom||'',live=f.liveAct||'',party=f.themeParties||'',exc=f.excursion||'';
   var variants=[
     variant('fb-a','facebook','announcement',st.headline||('Houston, we are taking the party to sea.'),dates+' · '+ship+' · '+route+'. '+party+'. '+live+'. Cabins from '+cabins+'. The '+fee+' covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.','Reserve my cabin','Site banner image — dance floor, all-white party.','[claims]'),
-    variant('fb-b','facebook','itinerary','Five days. Two sea days. One island.',dates+'. Day 1 Galveston, depart 4:00 PM. Day 2 at sea. Day 3 Cozumel — '+exc+'. Day 4 at sea. Day 5 Galveston, arrive 8:00 AM. Cabins from '+cabins+'.','See the itinerary','Itinerary card — ship leaving Galveston, Cozumel beach.','[claims]'),
+    variant('fb-b','facebook','itinerary','Five days. Two sea days. One island.',dates+'. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — '+exc+'. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from '+cabins+'.','See the itinerary','Itinerary card — ship leaving Galveston, Cozumel beach.','[claims]'),
     variant('ig-a','instagram','caption','Houston, we are taking the party to sea.',''+party+'. '+live+'. '+dates+' · '+ship+' · Galveston to Cozumel. Cabins from '+cabins+'. '+fee+' covers the private parties and events. Link in bio.','Link in bio','Ship at golden hour + party lights, no stock faces.','[claims]'),
     variant('web-a','website','promo-slot',st.headline||'Houston, we are taking the party to sea.',dates+' · '+ship+' · Galveston to Cozumel. '+party+'. Cabins from '+cabins+'.','Reserve my cabin','Home-page promo slot on the business site.','[claims]')
   ];
