@@ -12,7 +12,7 @@
     for (var i = 0; i < scripts.length; i++) {
       var src = scripts[i].getAttribute('src') || '';
       if (/\/assets\/index-[A-Za-z0-9_-]+\.js$/.test(src)) {
-        return src.slice(0, src.indexOf('/assets/')) || '/';
+        return src.slice(0, src.indexOf('/assets/'));
       }
     }
     return '';
