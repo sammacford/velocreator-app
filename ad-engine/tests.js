@@ -223,4 +223,4 @@
   out.textContent = lines.join('\n');
   out.className = failed === 0 ? 'pass' : 'fail';
 })();
-document.getElementById('out').textContent='CANARY 1 - tests.js started';
+
