@@ -121,3 +121,4 @@ What this means: the models are not Render's. The best of the best — Veo 3.1, 
 - OpenAI API pricing — developers.openai.com/api/docs/pricing (GPT Image 2.6: $30/1M output tokens).
 - HeyGen API prices — Tiffany's research, checked Dec 2026 (Avatar 6 Pro $6.00/min at 1080p; Avatar V $7.20/min).
 - Render's API&MCP page was not reached (tryrender.ai/api returns "This page isn't here"); the API/MCP facts above come from Render's homepage and FAQ. The "Compare tools" page was not read. Seedance's direct price was not verified from the vendor's own page.
+---The adopted plan, as built into the engine, is recorded in `RENDER-PLAN.md`.
