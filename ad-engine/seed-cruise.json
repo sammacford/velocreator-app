@@ -31,7 +31,7 @@
       }
     }
   ],
-  "fieldStudies": [
+  "brandKits": [{"id": "bk-cruise-001", "businessId": "cruise", "colors": [{"name": "Navy", "role": "Page background", "source": "smecruise.com home page, observed Dec 26, 2026"}, {"name": "Gold", "role": "Headline accent", "source": "smecruise.com home page, observed Dec 26, 2026"}, {"name": "White", "role": "Headline text", "source": "smecruise.com home page, observed Dec 26, 2026"}], "hexNote": "Hex values to be pulled from the smecruise.com stylesheet — recorded as named swatches until then.", "logo": {"url": "https://smecruise.com/images/sme-logo.jpg", "source": "smecruise.com", "alt": "Sam Mac Entertainment's Houston Party Cruise logo"}, "voice": {"tone": "Grown-folks Houston pride — direct, warm, host-led.", "source": "smecruise.com", "examples": ["HOUSTON, WE'RE TAKING THE PARTY TO SEA.", "This is a grown folks getaway."]}, "places": [{"name": "Houston", "source": "smecruise.com"}, {"name": "Galveston", "source": "smecruise.com"}, {"name": "Cozumel", "source": "smecruise.com"}, {"name": "Passion Island", "source": "smecruise.com"}], "claims": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"], "claimsSource": "Offer study st-cruise"}], "fieldStudies": [
     {
       "id": "fs-cruise",
       "businessId": "cruise",
@@ -81,8 +81,7 @@
           "audience": "African American adults 35-65 — grown R&B, soul, gospel, and comedy fans; HBCU supporters.",
           "offer": "7 nights, adults-only; price includes stateroom, entertainment, meals, beverages, gratuities, taxes, fees, and Wi-Fi. Payments only through the online portal or by phone (214-495-1963). No 2027 sailing published as of Dec 26, 2026.",
           "angle": "PATTERN SOURCE — Host trust (Rickey Smiley), purpose ('Party with a Purpose' for HBCUs), grown music by name: Keith Sweat, Teddy Riley, D.L. Hughley, Wyclef Jean, Doug E. Fresh, Erica Campbell, Karyn White, Eric Benét, J. Brown, Q Parker, Tony Terry, Dave Hollister, Tone Stith, King George, 803 Fresh, Pastor Mike Jr., Jekalyn Carr, Jonathan McReynolds, Cupid, VaShawn Mitchell, LeToya Luckett, Major, EU, T.I., Da Brat & Judy. Programming: Love and R&B, Bimini Beach hosted by Anthony Anderson & Cedric, mental-health session, spades tournament.",
-          "channels": ["Facebook", "Instagram", "TikTok", "YouTube"],
-          "cadence": "Not directly observed — refresh from the page feed.",
+          "channels": ["Facebook", "Instagram", "TikTok", "YouTube"], "cadence": "Event-driven bursts around the sailing, not a steady weekly rhythm — observed Dec 26, 2026 from the ONE Voyage Cruise Facebook page (facebook.com/OneVoyageCruise/, 54K followers): 3 posts on Oct 31, 2026 (sailing day), recap Nov 2, 2026, promo pushes before the sailing (LAST CALL! JUST A FEW CABINS LEFT.), then quiet since Nov 2 — over 7 weeks with no post. Does not support specific weekdays/times.",
           "sources": ["https://onevoyage.blackamericaweb.com/"],
           "notes": "The two cruises Sam named are one cruise — the Tom Joyner Fantastic Voyage is now ONE Voyage, hosted by Rickey Smiley. Organizer Reach Media / Urban One. 25 years. fantasticvoyage.com now redirects to an unrelated music page — do not use it."
         },
@@ -142,7 +141,7 @@
           "offer": "EZ payment plan from $119/month; includes 5-night cruise, fine dining meals & all-day eateries, all concerts and events, nonstop shipboard entertainment, dedicated cabin attendant.",
           "angle": "PATTERN SOURCE — Memory and value: 'The Songs That Bring Back Memories'; 'We sell out every year because we deliver the greatest experiences'. Lineup: Bobby Brown, The Temptations, The Whispers, Arrested Development, Tower of Power, Zapp, War, Deniece Williams, Rose Royce, Cherrelle, Brick, Dazz Band, Evelyn \"Champagne\" King, Stone City Band, Baby Bash, Sly Slick & Wicked, The Notations, The Delfonics Experience feat. Norman Carter.",
           "channels": ["Facebook", "Instagram", "YouTube"],
-          "cadence": "Not directly observed — refresh from the page feed.",
+          "cadence": "Event-driven bursts around the sailing, not a steady weekly rhythm — observed Dec 26, 2026 from the ONE Voyage Cruise Facebook page (facebook.com/OneVoyageCruise/, 54K followers): 3 posts on Oct 31, 2026 (sailing day), recap Nov 2, 2026, promo pushes before the sailing (LAST CALL! JUST A FEW CABINS LEFT.), then quiet since Nov 2 — over 7 weeks with no post. Does not support specific weekdays/times.",
           "sources": ["https://www.theoldschoolcruise.com/"],
           "notes": "Payment plan is the headline: 'starts at just $119/month'. Phone 888-639-8880."
         }
@@ -187,7 +186,7 @@
       ],
       "numbers": ["1", "2", "3", "4", "5", "8", "16", "20", "22", "24", "28", "90", "2027"],
       "priceValues": [88, 172, 668, 788, 896, 1333],
-      "forbidden": ["non-refundable", "nonrefundable", "carnival.com", "holds a cabin", "holds your cabin"], "facts": {"dates": "September 16-20, 2027", "ship": "Carnival Horizon", "route": "Galveston to Cozumel", "fee": "$88 Entertainment & Event Fee", "cabinsFrom": "Cabins from $668 per person", "liveAct": "Mrz Vybe performing live", "themeParties": "4 theme parties, one ship", "excursion": "Passion Island excursion at no additional charge", "hosts": "Hosted by Sam Mac Ford and Cherie Ford", "years": "28 years of Houston parties"},
+      "forbidden": ["non-refundable", "nonrefundable", "carnival.com", "holds a cabin", "holds your cabin"], "facts": {"dates": "September 16-20, 2027", "ship": "Carnival Horizon", "route": "Galveston to Cozumel", "fee": "$88 Entertainment & Event Fee", "cabinsFrom": "Cabins from $668 per person", "liveAct": "Mrz Vybe performing live", "themeParties": "4 theme parties, one ship", "excursion": "Passion Island excursion at no additional charge", "hosts": "Hosted by Sam Mac Ford", "years": "28 years of Houston parties"},
       "claims": [
         {"id": "c1", "kind": "dates", "value": "September 16-20, 2027", "exact": "September 16-20, 2027 · 4 nights, 5 days", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
         {"id": "c2", "kind": "ship", "value": "Carnival Horizon", "exact": "Carnival Horizon", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
@@ -214,7 +213,7 @@
       "studyId": "st-cruise",
       "fieldStudyId": "fs-cruise",
       "programId": "velo-cruise-001",
-      "name": "cruise-new-year-week",
+      "name": "cruise-launch-week",
       "createdAt": "2026-12-26T18:00:00-06:00",
       "status": "draft",
       "approvedAt": null,
@@ -225,12 +224,12 @@
           "channel": "facebook",
           "kind": "announcement",
           "headline": "Houston, we're taking the party to sea.",
-          "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+          "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. Your $88 entertainment fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
           "cta": "Reserve my cabin",
-          "creative": "Host-front photo — Sam Mac Ford and Cherie Ford with the Houston crowd, warm light, no stock faces.",
-          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c11", "c12"],
+          "creative": "Host-front photo — Sam Mac Ford with the Houston crowd, warm light, no stock faces.",
+          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c11"],
           "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
-          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-launch-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook",
           "check": {"ok": true, "problems": []}
         },
         {
@@ -243,7 +242,7 @@
           "creative": "Itinerary card — ship leaving Galveston, Cozumel beach, Passion Island.",
           "claimsUsed": ["c1", "c3", "c4", "c5", "c8", "c9"],
           "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
-          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-launch-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook",
           "check": {"ok": true, "problems": []}
         },
         {
@@ -256,7 +255,7 @@
           "creative": "Ship at golden hour + party lights, grown crowd dancing, no stock faces.",
           "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c11"],
           "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
-          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-launch-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram",
           "check": {"ok": true, "problems": []}
         },
         {
@@ -269,20 +268,20 @@
           "creative": "Home-page promo slot on the business site.",
           "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c11"],
           "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
-          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-launch-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website",
           "check": {"ok": true, "problems": []}
         }
       ]
     }
   ],
   "schedule": [
-    {"id": "s-1", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-28", "time": "09:00", "channel": "website", "variantId": "web-a"},
-    {"id": "s-2", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-29", "time": "18:00", "channel": "facebook", "variantId": "fb-a"},
-    {"id": "s-3", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-30", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
-    {"id": "s-4", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-31", "time": "18:00", "channel": "facebook", "variantId": "fb-b"},
-    {"id": "s-5", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-01", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
-    {"id": "s-6", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-02", "time": "11:00", "channel": "facebook", "variantId": "fb-a"},
-    {"id": "s-7", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-03", "time": "11:00", "channel": "instagram", "variantId": "ig-a"}
+    {"id": "s-1", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-04", "time": "09:00", "channel": "website", "variantId": "web-a"},
+    {"id": "s-2", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-05", "time": "18:00", "channel": "facebook", "variantId": "fb-a"},
+    {"id": "s-3", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-06", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
+    {"id": "s-4", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-07", "time": "18:00", "channel": "facebook", "variantId": "fb-b"},
+    {"id": "s-5", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-08", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
+    {"id": "s-6", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-09", "time": "11:00", "channel": "facebook", "variantId": "fb-a"},
+    {"id": "s-7", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-10", "time": "11:00", "channel": "instagram", "variantId": "ig-a"}
   ],
   "queue": [
     {
@@ -292,7 +291,7 @@
       "adSetId": "set-cruise-001",
       "variantId": "web-a",
       "channel": "website",
-      "scheduledAt": "2026-12-28T15:00:00.000Z",
+      "scheduledAt": "2027-01-04T15:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
@@ -300,7 +299,7 @@
         "headline": "Houston, we're taking the party to sea.",
         "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. 28 years of Houston parties. Cabins from $668 per person.",
         "cta": "Reserve my cabin",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-launch-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website"
       }
     },
     {
@@ -310,15 +309,15 @@
       "adSetId": "set-cruise-001",
       "variantId": "fb-a",
       "channel": "facebook",
-      "scheduledAt": "2026-12-30T00:00:00.000Z",
+      "scheduledAt": "2027-01-06T00:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
         "channel": "facebook",
         "headline": "Houston, we're taking the party to sea.",
-        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. Your $88 entertainment fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
         "cta": "Reserve my cabin",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-launch-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
       }
     },
     {
@@ -328,7 +327,7 @@
       "adSetId": "set-cruise-001",
       "variantId": "ig-a",
       "channel": "instagram",
-      "scheduledAt": "2026-12-31T00:00:00.000Z",
+      "scheduledAt": "2027-01-07T00:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
@@ -336,7 +335,7 @@
         "headline": "Houston, we're taking the party to sea.",
         "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
         "cta": "Link in bio",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-launch-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
       }
     },
     {
@@ -346,7 +345,7 @@
       "adSetId": "set-cruise-001",
       "variantId": "fb-b",
       "channel": "facebook",
-      "scheduledAt": "2027-01-01T00:00:00.000Z",
+      "scheduledAt": "2027-01-08T00:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
@@ -354,7 +353,7 @@
         "headline": "Five days. Two sea days. One island.",
         "message": "September 16-20, 2027. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — Passion Island excursion at no additional charge. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events.",
         "cta": "Reserve my cabin",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-launch-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook"
       }
     },
     {
@@ -364,7 +363,7 @@
       "adSetId": "set-cruise-001",
       "variantId": "ig-a",
       "channel": "instagram",
-      "scheduledAt": "2027-01-02T00:00:00.000Z",
+      "scheduledAt": "2027-01-09T00:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
@@ -372,7 +371,7 @@
         "headline": "Houston, we're taking the party to sea.",
         "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
         "cta": "Link in bio",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-launch-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
       }
     },
     {
@@ -382,15 +381,15 @@
       "adSetId": "set-cruise-001",
       "variantId": "fb-a",
       "channel": "facebook",
-      "scheduledAt": "2027-01-02T17:00:00.000Z",
+      "scheduledAt": "2027-01-09T17:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
         "channel": "facebook",
         "headline": "Houston, we're taking the party to sea.",
-        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. Your $88 entertainment fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
         "cta": "Reserve my cabin",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-launch-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
       }
     },
     {
@@ -400,7 +399,7 @@
       "adSetId": "set-cruise-001",
       "variantId": "ig-a",
       "channel": "instagram",
-      "scheduledAt": "2027-01-03T17:00:00.000Z",
+      "scheduledAt": "2027-01-10T17:00:00.000Z",
       "status": "held",
       "connector": "tiffany-connectors",
       "payload": {
@@ -408,7 +407,7 @@
         "headline": "Houston, we're taking the party to sea.",
         "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
         "cta": "Link in bio",
-        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-launch-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
       }
     }
   ],
