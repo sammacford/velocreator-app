@@ -126,9 +126,9 @@
     // --- Scheduler + queue ---
     var week = VE.buildWeek(gen.id, '2026-12-28');
     var stored = VE.load();
-    check('scheduler makes 7 slots', week.length === 7, String(week.length));
+    check('scheduler makes 7 slots', week.length === 7, String(week.length)); check('scheduler stores Central wall times as UTC instants', week[0].scheduledAt === '2026-12-28T15:00:00.000Z' && week[4].scheduledAt === '2026-01-02T00:00:00.000Z', week[0].scheduledAt + ' / ' + week[4].scheduledAt);
     check('scheduler covers Mon-Sun, one per day', (function () {
-      var days = week.map(function (s) { return s.scheduledAt.slice(0, 10); });
+      var days = week.map(function (s) { return new Date(s.scheduledAt).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); });
       return new Set(days).size === 7;
     })());
     check('scheduler never double-books a channel at one time', (function () {
