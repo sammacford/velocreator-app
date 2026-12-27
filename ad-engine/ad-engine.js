@@ -143,7 +143,7 @@ VE.buildStudy=function(businessId,meta,claims){
     if(c.kind==='price'){var v=parseInt(String(c.value).replace(/[^0-9]/g,''),10);if(!isNaN(v))prices[v]=1;}
   });
   var st={id:uid('st'),businessId:businessId,createdAt:new Date().toISOString(),sourceUrl:(meta&&meta.sourceUrl)||'',observedAt:(meta&&meta.observedAt)||new Date().toISOString().slice(0,10),observedBy:(meta&&meta.observedBy)||'',whatItSells:(meta&&meta.whatItSells)||'',whoFor:(meta&&meta.whoFor)||'',headline:(meta&&meta.headline)||'',sellingPoints:clone((meta&&meta.sellingPoints)||[]),facts:clone((meta&&meta.facts)||{}),claims:clone(claims),forbidden:clone((meta&&meta.forbidden)||[]),numbers:Object.keys(nums),priceValues:Object.keys(prices).map(function(x){return parseInt(x,10);})};
-  s.studies.push(st);
+  claims.forEach(function(c){if(!st.facts[c.kind])st.facts[c.kind]=c.value;});s.studies.push(st);
   var b=business(s,businessId);if(b)b.status='offer-study';
   VE.save(s);return st;
 };
@@ -178,14 +178,14 @@ VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
   var prog=program(s,programId);if(!prog)throw new Error('No Velo program with id "'+programId+'" — attribution needs its program id.');
   var f=st.facts||{};
   var gap=(fs.gaps&&fs.gaps[0]&&fs.gaps[0].gap)||'The field sells ship and price; nobody sells the private events.';
-  function variant(id,channel,kind,headline,body,cta,creative,claimsUsed){
+  function variant(id,channel,kind,headline,body,cta,creative,beatsField,claimsUsed){
     var check=VE.checkCopy(st,(headline+' '+body+' '+cta));
     var att=VE.attribution(prog,id,channel,name||st.whatItSells,st.sourceUrl||'');
-    return{id:id,channel:channel,kind:kind,headline:headline,body:body,cta:cta,creative:creative,claimsUsed:claimsUsed,beatsField:gap,attribution:att,check:check};
+    return{id:id,channel:channel,kind:kind,headline:headline,body:body,cta:cta,creative:creative,claimsUsed:claimsUsed,beatsField:beatsField,attribution:att,check:check};
   }
-  var dates=f.dates||'',ship=f.ship||'',route=f.route||'',fee=f.fee||'',cabins=f.cabinsFrom||'',live=f.liveAct||'',party=f.themeParties||'',exc=f.excursion||'';
+  var dates=f.dates||'',ship=f.ship||'',route=f.route||'',fee=f.fee||'',cabins=f.cabinsFrom||f.cabinFrom||'',live=f.liveAct||'',party=f.themeParties||f.parties||'',exc=f.excursion||'';
   var variants=[
-    variant('fb-a','facebook','announcement',st.headline||('Houston, we are taking the party to sea.'),dates+' · '+ship+' · '+route+'. '+party+'. '+live+'. Cabins from '+cabins+'. The '+fee+' covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.','Reserve my cabin','Site banner image — dance floor, all-white party.','[claims]'),
+    variant('fb-a','facebook','announcement',st.headline||('Houston, we are taking the party to sea.'),dates+' · '+ship+' · '+route+'. '+(f.hosts||'')+' — '+(f.years||'')+'. '+party+' — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. '+live+'. '+cabins+'. The '+fee+' covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.','Reserve my cabin','Host-front photo — Sam Mac Ford and Cherie Ford with the Houston crowd, warm light, no stock faces.','[claims]'),
     variant('fb-b','facebook','itinerary','Five days. Two sea days. One island.',dates+'. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — '+exc+'. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from '+cabins+'.','See the itinerary','Itinerary card — ship leaving Galveston, Cozumel beach.','[claims]'),
     variant('ig-a','instagram','caption','Houston, we are taking the party to sea.',''+party+'. '+live+'. '+dates+' · '+ship+' · Galveston to Cozumel. Cabins from '+cabins+'. '+fee+' covers the private parties and events. Link in bio.','Link in bio','Ship at golden hour + party lights, no stock faces.','[claims]'),
     variant('web-a','website','promo-slot',st.headline||'Houston, we are taking the party to sea.',dates+' · '+ship+' · Galveston to Cozumel. '+party+'. Cabins from '+cabins+'.','Reserve my cabin','Home-page promo slot on the business site.','[claims]')
