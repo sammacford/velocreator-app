@@ -82,3 +82,10 @@ Open `ad-engine/tests.html` in a browser. The suite runs against the real engine
 - The app shell is a Vite SPA (`index.html` loads `/assets/index-*.js`). The Ad Engine is a self-contained folder, `ad-engine/`, plain JS, no dependencies, wired in with one script tag in the shell: `<script src="/ad-engine/nav.js" defer></script>`.
 - The repo holds only the production build (no source, no test suite of its own); this module is the exception, with its own tests above.
 - The custom domain `velocreator.sammacmall.com` returned a Chrome certificate/privacy error in this browser on Dec 26, 2026, while plain `http://` loaded fine. That is a pre-existing deployment observation, not part of this build.
+
+
+## Render comparison (Sam's question, Dec 26, 2026)
+
+See `RENDER-COMPARISON.md`: what Render AI (tryrender.ai) has better than Velo, and how to bring it over. In short: Render is ahead on ad creation (28-model playground), Autopilot paid ads, social inbox, cold email, postcards, websites, and Brand Kit + chat editing. Velo is ahead on Tendwell as the book of record, the field study first, truth enforcement by code, Samo/AnswerGate touchpoints, and $0 internal service charge. Render's pricing found on its own pages: $199/$299/$399 per month (Starter/Pro/Ultimate), 15,000/25,000/40,000 credits; no ad-spend fee was found - ad spend is billed directly by the platforms.
+
+Built into the engine because of the comparison (`VE.modelRates`, `VE.plannedChannels`, `VE.autopilotRules`, `VE.autopilotCheck`, `VE.creativeBrief`): rent-directly model rates (Veo 3.1, Kling 4.0, Omni Flash 1.2, Nano Banana, GPT Image 2.6, HeyGen Avatar 6 Pro, Muse Video 2 unverified), planned channels (TikTok, YouTube, Google, email, postcards - not connected yet), Autopilot rules that only recommend (nothing pauses, remakes, or posts on its own; Sam approves), and shootable creative briefs built only from compliance-checked ad copy. The in-browser suite covers these with 12 checks (72 checks total). The brief and the Autopilot check are not yet surfaced in the module UI - that is a follow-up.
