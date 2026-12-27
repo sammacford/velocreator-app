@@ -3,6 +3,7 @@
    the suite saves the current store first, resets, runs, and restores it
    at the end — the seeded demo is untouched. Results render into #out. */
 (async function () {
+   
   'use strict';
   var VE = window.VE;
   var LS = 'velo-ad-engine-v1';
@@ -222,3 +223,4 @@
   out.textContent = lines.join('\n');
   out.className = failed === 0 ? 'pass' : 'fail';
 })();
+document.getElementById('out').textContent='CANARY 1 - tests.js started';
