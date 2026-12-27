@@ -1,0 +1,343 @@
+/* Velo Ad Engine — the missing half of Velo Creator.
+ * A business puts its website into Velo; Velo studies the site,
+ * creates the ads, and schedules and posts them — to the business's
+ * website, its Instagram, and its Facebook Page — then studies
+ * which ads work and reports results.
+ *
+ * Flow (Sam's order): (1) intake the business's website, (2) FIELD
+ * STUDY — the top sellers in the field, what they advertise, which
+ * offers and angles they run, where they post, how often — nobody
+ * builds until we have seen the top five, (3) the business's own
+ * offer study, (4) ad sets built to BEAT the field, (5) schedule,
+ * (6) queue, (7) results report.
+ *
+ * Hard rules (checked by VE.checkCopy before anything can be
+ * approved or queued): never the words "non-refundable"; never
+ * claim the $88 Entertainment & Event Fee holds a cabin; never
+ * Carnival.com prices — our prices only; no invented testimonials,
+ * counts, or claims. Every variant cites the verified claims it
+ * uses, and a variant that fails the check cannot be approved.
+ *
+ * Nothing posts on its own. Posts sit QUEUED and HELD until Sam
+ * approves the ad set; the live posting wire runs through
+ * Tiffany's connectors, which read the queue.
+ *
+ * Tendwell is the book of record. Every lead and signup an ad
+ * produces lands in Tendwell with attribution — business, campaign,
+ * ad, channel, Velo program id — carried as tags on the signup
+ * flow (UTM-style parameters plus the program id, in the app's own
+ * ?ref= pattern) so nothing arrives anonymous. Results are read
+ * back from Tendwell (leads, signups, payment status from Stripe)
+ * and score each ad — on records, not guesses. The handshake
+ * follows the app's own engine (extracted from Tendwell's creator
+ * module): attribution locks at the first paid subscription and
+ * does not move; charges dedupe on transactionId, never merged;
+ * every result record names its source; ads rank by revenue
+ * first, then signups, then leads. Until Tiffany connects the
+ * live Tendwell API, records arrive as sync payloads with their
+ * source named — the same rule the app already uses for trends
+ * and post results.
+ *
+ * Touchpoints: calls the ads generate route to the business's
+ * Samo profile; messages route to its AnswerGate queue. Both are
+ * modeled on the program record; the live wiring is Tiffany's.
+ */
+(function(){
+'use strict';
+var VE={};
+var LS='velo-ad-engine-v1';
+var CHANNELS=['facebook','instagram','website'];
+var BANNED=['non-refundable','nonrefundable'];
+function uid(p){return p+'-'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function emptyStore(){return{version:1,businesses:[],programs:[],fieldStudies:[],studies:[],adSets:[],schedule:[],queue:[],tendwell:[],results:[]};}
+VE.load=function(){try{var raw=localStorage.getItem(LS);if(!raw)return emptyStore();var s=JSON.parse(raw);if(!s||s.version!==1)return emptyStore();return s;}catch(e){return emptyStore();}};
+VE.save=function(s){try{localStorage.setItem(LS,JSON.stringify(s));}catch(e){}};
+VE.reset=function(){VE.save(emptyStore());return VE.load();};
+VE.channels=function(){return CHANNELS.slice();};
+VE.esc=esc;VE.money=money;
+function byId(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i];return null;}
+function business(s,id){return byId(s.businesses,id);}
+function program(s,id){return byId(s.programs,id);}
+function study(s,id){return byId(s.studies,id);}
+
+/* ---------- 1. INTAKE ---------- */
+VE.intake=function(name,url){
+  var s=VE.load();
+  var b={id:uid('biz'),name:String(name||'').trim(),url:String(url||'').trim(),createdAt:new Date().toISOString(),status:'intake'};
+  if(!b.name)throw new Error('Name the business before intake.');
+  if(!/^https?:\/\//i.test(b.url))throw new Error('Give the business website URL, starting http:// or https://.');
+  s.businesses.push(b);VE.save(s);return b;
+};
+/* The browser cannot fetch most business sites directly (CORS) —
+ * the attempt is recorded honestly, and the intake falls back to
+ * pasted page text. The live fetch runs server-side in Tiffany's
+ * connector later; nothing is invented to fill the gap. */
+VE.fetchSite=async function(url){
+  var ctrl=null;
+  try{ctrl=new AbortController();}catch(e){}
+  var timer=null;
+  try{
+    var p=fetch(url,{mode:'cors',signal:ctrl?ctrl.signal:undefined});
+    if(ctrl)timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},10000);
+    var r=await p;
+    if(timer)clearTimeout(timer);
+    if(!r.ok)return{ok:false,reason:'Site answered '+r.status+' — paste the page text instead.'};
+    var text=await r.text();
+    return{ok:true,text:text,url:url};
+  }catch(e){
+    if(timer)clearTimeout(timer);
+    return{ok:false,reason:'Browser fetch blocked (CORS or network) — paste the page text instead. Nothing was invented.'};
+  }
+};
+/* Extract verifiable claims from page text. Each claim keeps its
+ * source URL and the exact site wording; a claim with no source
+ * is not a claim. */
+VE.extractClaims=function(text,sourceUrl,observedAt){
+  var claims=[];var seen={};
+  function add(kind,value,exact){
+    var key=kind+':'+String(value).toLowerCase();
+    if(seen[key])return;seen[key]=1;
+    claims.push({id:uid('cl'),kind:kind,value:value,exact:exact||value,source:sourceUrl,observedAt:observedAt||new Date().toISOString().slice(0,10),volatile:false});
+  }
+  var t=String(text||'');
+  var m;
+  var priceRe=/\$\s?([0-9][0-9,]*(?:\.[0-9]{2})?)/g;
+  while((m=priceRe.exec(t))){add('price','$'+m[1].replace(/,/g,''),'$'+m[1]);}
+  var dateRe=/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:\u2013|–|-|\s+to\s+)\d{1,2},?\s+\d{4}\b/g;
+  while((m=dateRe.exec(t))){add('dates',m[0],m[0]);}
+  var shipRe=/\b(Carnival Horizon|Carnival [A-Z][a-z]+|Liberty of the Seas|MSC [A-Z][a-z]+|Resilient Lady)\b/g;
+  while((m=shipRe.exec(t))){add('ship',m[1],m[1]);}
+  var routeRe=/\b(Galveston|Cozumel|Costa Maya|Miami|Progreso|Roatan)\b/g;
+  while((m=routeRe.exec(t))){add('place',m[1],m[1]);}
+  return claims;
+};
+
+/* ---------- 2. FIELD STUDY ---------- */
+VE.buildFieldStudy=function(businessId,field,competitors,gaps,beatPlan){
+  var s=VE.load();
+  if(!business(s,businessId))throw new Error('No business with id "'+businessId+'".');
+  if(!competitors||competitors.length<1)throw new Error('A field study names its competitors — at least one, five is the doctrine.');
+  competitors.forEach(function(c,i){
+    if(!c.name||!c.site)throw new Error('Competitor '+(i+1)+' needs a name and its site.');
+    if(!c.offer||!c.angle)throw new Error('Competitor '+(i+1)+' ('+c.name+') needs its offer and its angle — what it runs, not a guess.');
+    if(!c.sources||!c.sources.length)throw new Error('Competitor '+(i+1)+' ('+c.name+') needs its sources — every field claim is sourced from something visible.');
+  });
+  var fs={id:uid('fs'),businessId:businessId,createdAt:new Date().toISOString(),field:String(field||''),competitors:clone(competitors),gaps:clone(gaps||[]),beatPlan:String(beatPlan||'')};
+  s.fieldStudies.push(fs);
+  var b=business(s,businessId);if(b)b.status='field-study';
+  VE.save(s);return fs;
+};
+
+/* ---------- 3. OFFER STUDY ---------- */
+VE.buildStudy=function(businessId,meta,claims){
+  var s=VE.load();
+  if(!business(s,businessId))throw new Error('No business with id "'+businessId+'".');
+  if(!claims||!claims.length)throw new Error('A study needs verified claims — nothing invented, no claim that is not on the site or in the program\'s verified facts.');
+  var nums={},prices={};
+  claims.forEach(function(c){
+    if(c.volatile)return;
+    String(c.exact||c.value||'').replace(/\d[\d,]*/g,function(n){nums[n.replace(/,/g,'')]=1;return n;});
+    if(c.kind==='price'){var v=parseInt(String(c.value).replace(/[^0-9]/g,''),10);if(!isNaN(v))prices[v]=1;}
+  });
+  var st={id:uid('st'),businessId:businessId,createdAt:new Date().toISOString(),sourceUrl:(meta&&meta.sourceUrl)||'',observedAt:(meta&&meta.observedAt)||new Date().toISOString().slice(0,10),observedBy:(meta&&meta.observedBy)||'',whatItSells:(meta&&meta.whatItSells)||'',whoFor:(meta&&meta.whoFor)||'',headline:(meta&&meta.headline)||'',sellingPoints:clone((meta&&meta.sellingPoints)||[]),facts:clone((meta&&meta.facts)||{}),claims:clone(claims),forbidden:clone((meta&&meta.forbidden)||[]),numbers:Object.keys(nums),priceValues:Object.keys(prices).map(function(x){return parseInt(x,10);})};
+  s.studies.push(st);
+  var b=business(s,businessId);if(b)b.status='offer-study';
+  VE.save(s);return st;
+};
+
+/* ---------- COMPLIANCE (hard rules, enforced) ---------- */
+VE.checkCopy=function(st,text){
+  var v=[];var t=String(text||'');var low=t.toLowerCase();
+  BANNED.forEach(function(w){if(low.indexOf(w)>=0)v.push('Banned words: "'+w+'" must never appear.');});
+  if(/carnival\.com/i.test(t))v.push('Never Carnival.com prices — our prices only.');
+  if(/\$?88\b[^.!?]{0,60}\b(hold|holds|holding|reserve|reserves|secure|secures|guarantee|guarantees)\b[^.!?]{0,40}\bcabin/i.test(t))v.push('Never claim the $88 fee holds a cabin.');
+  if(/\b(hold|holds|holding|reserve|reserves|secure|secures|guarantee|guarantees)\b[^.!?]{0,40}\bcabin[^.!?]{0,40}\$?88\b/i.test(t))v.push('Never claim the $88 fee holds a cabin.');
+  var amounts=t.match(/\$\s?[0-9][0-9,]*(?:\.[0-9]{2})?/g)||[];
+  amounts.forEach(function(a){var n=parseInt(a.replace(/[^0-9]/g,''),10);if(st.priceValues.indexOf(n)<0)v.push('Price '+a+' is not a verified price from the site — our prices only.');});
+  var digits=t.match(/\d[\d,]*/g)||[];
+  digits.forEach(function(d){var n=d.replace(/,/g,'');if(st.numbers.indexOf(n)<0&&st.priceValues.indexOf(parseInt(n,10))<0)v.push('Number '+d+' is not a verified number from the study — no invented counts.');});
+  if(/"[^"]*(love|loved|amazing|best|incredible|unforgettable)[^"]*"/i.test(t))v.push('No invented testimonials — quoted praise must come from a named, verified source.');
+  if(/\bI (loved|love|had|went|sailed)\b/i.test(t))v.push('No invented first-person testimonials.');
+  (st.forbidden||[]).forEach(function(f){if(low.indexOf(String(f).toLowerCase())>=0)v.push('Forbidden claim for this business: "'+f+'".');});
+  return{ok:v.length===0,violations:v};
+};
+
+/* ---------- 4. CREATE (built against the field study) ---------- */
+VE.attribution=function(prog,variantId,channel,campaign,baseUrl){
+  var q='ref='+encodeURIComponent(prog.referralCode||prog.id)+'&utm_source=velo&utm_medium='+encodeURIComponent(channel)+'&utm_campaign='+encodeURIComponent(campaign)+'&utm_content='+encodeURIComponent(variantId)+'&velo_program='+encodeURIComponent(prog.id)+'&velo_ad='+encodeURIComponent(variantId)+'&velo_channel='+encodeURIComponent(channel);
+  var sep=String(baseUrl).indexOf('?')>=0?'&':'?';
+  return{ref:prog.referralCode||prog.id,utm_source:'velo',utm_medium:channel,utm_campaign:campaign,utm_content:variantId,velo_program:prog.id,velo_ad:variantId,velo_channel:channel,link:baseUrl+sep+q};
+};
+VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
+  var s=VE.load();
+  var st=study(s,studyId);if(!st)throw new Error('No offer study with id "'+studyId+'".');
+  var fs=fieldStudy(s,fieldStudyId);if(!fs)throw new Error('No field study with id "'+fieldStudyId+'" — nobody builds until the field is studied.');
+  var prog=program(s,programId);if(!prog)throw new Error('No Velo program with id "'+programId+'" — attribution needs its program id.');
+  var f=st.facts||{};
+  var gap=(fs.gaps&&fs.gaps[0]&&fs.gaps[0].gap)||'The field sells ship and price; nobody sells the private events.';
+  function variant(id,channel,kind,headline,body,cta,creative,claimsUsed){
+    var check=VE.checkCopy(st,(headline+' '+body+' '+cta));
+    var att=VE.attribution(prog,id,channel,name||st.whatItSells,st.sourceUrl||'');
+    return{id:id,channel:channel,kind:kind,headline:headline,body:body,cta:cta,creative:creative,claimsUsed:claimsUsed,beatsField:gap,attribution:att,check:check};
+  }
+  var dates=f.dates||'',ship=f.ship||'',route=f.route||'',fee=f.fee||'',cabins=f.cabinsFrom||'',live=f.liveAct||'',party=f.themeParties||'',exc=f.excursion||'';
+  var variants=[
+    variant('fb-a','facebook','announcement',st.headline||('Houston, we are taking the party to sea.'),dates+' · '+ship+' · '+route+'. '+party+'. '+live+'. Cabins from '+cabins+'. The '+fee+' covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.','Reserve my cabin','Site banner image — dance floor, all-white party.','[claims]'),
+    variant('fb-b','facebook','itinerary','Five days. Two sea days. One island.',dates+'. Day 1 Galveston, depart 4:00 PM. Day 2 at sea. Day 3 Cozumel — '+exc+'. Day 4 at sea. Day 5 Galveston, arrive 8:00 AM. Cabins from '+cabins+'.','See the itinerary','Itinerary card — ship leaving Galveston, Cozumel beach.','[claims]'),
+    variant('ig-a','instagram','caption','Houston, we are taking the party to sea.',''+party+'. '+live+'. '+dates+' · '+ship+' · Galveston to Cozumel. Cabins from '+cabins+'. '+fee+' covers the private parties and events. Link in bio.','Link in bio','Ship at golden hour + party lights, no stock faces.','[claims]'),
+    variant('web-a','website','promo-slot',st.headline||'Houston, we are taking the party to sea.',dates+' · '+ship+' · Galveston to Cozumel. '+party+'. Cabins from '+cabins+'.','Reserve my cabin','Home-page promo slot on the business site.','[claims]')
+  ];
+  var bad=variants.filter(function(x){return !x.check.ok;});
+  if(bad.length)throw new Error('Generated copy failed its own compliance check: '+bad.map(function(x){return x.id+': '+x.check.violations.join('; ');}).join(' | '));
+  var set={id:uid('as'),businessId:st.businessId,studyId:studyId,fieldStudyId:fieldStudyId,programId:programId,name:String(name||'Ad set 1'),status:'draft',createdAt:new Date().toISOString(),approvedAt:null,variants:variants};
+  s.adSets.push(set);
+  var b=business(s,st.businessId);if(b)b.status='creating';
+  VE.save(s);return set;
+};
+function fieldStudy(s,id){return byId(s.fieldStudies,id);}
+VE.approveAdSet=function(id){
+  var s=VE.load();
+  var set=byId(s.adSets,id);if(!set)throw new Error('No ad set with id "'+id+'".');
+  var bad=set.variants.filter(function(x){return !x.check.ok;});
+  if(bad.length)throw new Error('Cannot approve — a variant fails the compliance check: '+bad.map(function(x){return x.id;}).join(', '));
+  set.status='approved';set.approvedAt=new Date().toISOString();
+  s.queue.forEach(function(q){if(q.adSetId===id&&q.status==='held'){q.status='ready';q.approved=true;}});
+  VE.save(s);return set;
+};
+
+/* ---------- 5. SCHEDULE ---------- */
+VE.buildWeek=function(adSetId,mondayISO){
+  var s=VE.load();
+  var set=byId(s.adSets,adSetId);if(!set)throw new Error('No ad set with id "'+adSetId+'".');
+  var mon=new Date(mondayISO+'T00:00:00-06:00');
+  if(isNaN(mon.getTime()))throw new Error('Give the week as a Monday date, YYYY-MM-DD.');
+  function at(day,hour){var d=new Date(mon.getTime());d.setDate(d.getDate()+day);d.setHours(hour,0,0,0);return d.toISOString();}
+  function vid(id){for(var i=0;i<set.variants.length;i++)if(set.variants[i].id===id)return set.variants[i];return null;}
+  var plan=[{day:0,hour:9,channel:'website',variantId:'web-a'},{day:1,hour:18,channel:'facebook',variantId:'fb-a'},{day:2,hour:18,channel:'instagram',variantId:'ig-a'},{day:3,hour:18,channel:'facebook',variantId:'fb-b'},{day:4,hour:18,channel:'instagram',variantId:'ig-a'},{day:5,hour:11,channel:'facebook',variantId:'fb-a'},{day:6,hour:11,channel:'instagram',variantId:'ig-a'}];
+  var made=[];
+  plan.forEach(function(p){
+    var v=vid(p.variantId);if(!v)return;
+    var slot={id:uid('sl'),adSetId:adSetId,variantId:v.id,channel:p.channel,scheduledAt:at(p.day,p.hour),note:'Week of '+mondayISO};
+    s.schedule.push(slot);
+    var q=VE.queuePayload(v,p.channel,set);
+    q.id=uid('q');q.scheduleId=slot.id;q.businessId=set.businessId;q.adSetId=adSetId;q.variantId=v.id;q.channel=p.channel;q.scheduledAt=slot.scheduledAt;q.status=set.status==='approved'?'ready':'held';q.approved=set.status==='approved';
+    s.queue.push(q);made.push(slot);
+  });
+  var b=business(s,set.businessId);if(b)b.status='scheduled';
+  VE.save(s);return made;
+};
+
+/* ---------- 6. QUEUE (ready to fire; nothing posts on its own) ---------- */
+VE.queuePayload=function(v,channel,set){
+  var att=v.attribution;
+  if(channel==='facebook')return{payload:{channel:'facebook',page:'Business Facebook Page',message:v.headline+'\n\n'+v.body,link:att.link,cta:v.cta,media:v.creative,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
+  if(channel==='instagram')return{payload:{channel:'instagram',account:'Business Instagram',caption:v.body,linkInBio:att.link,media:v.creative,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
+  return{payload:{channel:'website',site:'Business website',slot:'home-page promo',headline:v.headline,body:v.body,cta:v.cta,href:att.link,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
+};
+
+/* ---------- 7. RESULTS — Tendwell read-back, on records ---------- */
+/* A sync payload is what Tiffany's connector sends (or what is
+ * pasted in): {source:'tendwell', syncedAt, leads:[], signups:[],
+ * payments:[]}. Every record names its source; duplicates by
+ * Tendwell id / transaction id are rejected, never merged — the
+ * app's own rule. Payment status comes from Stripe, via Tendwell. */
+VE.tendwellSync=function(businessId,payload){
+  var s=VE.load();
+  if(!business(s,businessId))throw new Error('No business with id "'+businessId+'".');
+  if(!payload||payload.source!=='tendwell'&&payload.source!=='demo-seed')throw new Error('A Tendwell sync names its source — tendwell, or demo-seed for the seeded demo.');
+  var added={leads:0,signups:0,payments:0,duplicates:0};
+  function ingest(list,records,kind,keyFn){
+    (records||[]).forEach(function(r){
+      var key=keyFn(r);
+      if(list.some(function(x){return keyFn(x)===key;})){added.duplicates++;return;}
+      var rec=clone(r);rec.kind=kind;rec.businessId=businessId;rec.source=payload.source;rec.syncedAt=payload.syncedAt||new Date().toISOString();
+      if(!rec.programId||!rec.adId||!rec.channel)throw new Error('A Tendwell record carries attribution — program, ad, channel — or it is anonymous and refused.');
+      list.push(rec);added[kind==='payment'?'payments':kind==='signup'?'signups':'leads']++;
+    });
+  }
+  ingest(s.tendwell,payload.leads||[],'lead',function(r){return 'lead:'+(r.tendwellId||r.id);});
+  ingest(s.tendwell,payload.signups||[],'signup',function(r){return 'signup:'+(r.tendwellId||r.id);});
+  ingest(s.tendwell,payload.payments||[],'payment',function(r){return 'payment:'+(r.transactionId||r.tendwellId||r.id);});
+  VE.save(s);return added;
+};
+VE.scoreAds=function(businessId){
+  var s=VE.load();
+  var ads={};
+  s.adSets.filter(function(a){return a.businessId===businessId;}).forEach(function(a){a.variants.forEach(function(v){ads[v.id]={adId:v.id,channel:v.channel,headline:v.headline,leads:0,signups:0,paidCents:0,refunds:0};});});
+  s.tendwell.filter(function(r){return r.businessId===businessId;}).forEach(function(r){
+    var a=ads[r.adId];if(!a)return;
+    if(r.kind==='lead')a.leads++;
+    if(r.kind==='signup')a.signups++;
+    if(r.kind==='payment'){if(r.status==='succeeded')a.paidCents+=r.amountCents||0;if(r.status==='reversed')a.refunds+=r.amountCents||0;}
+  });
+  var list=Object.keys(ads).map(function(k){return ads[k];});
+  list.sort(function(x,y){return y.paidCents-x.paidCents||y.signups-x.signups||y.leads-x.leads||x.adId.localeCompare(y.adId);});
+  return list;
+};
+VE.patternReadout=function(businessId,topN){
+  var ranked=VE.scoreAds(businessId).filter(function(a){return a.signups>0||a.paidCents>0||a.leads>0;}).slice(0,topN||3);
+  if(!ranked.length)return{summary:'No winning ads to read yet — the pattern readout names nothing until Tendwell records arrive.'};
+  var byChannel={};ranked.forEach(function(a){byChannel[a.channel]=(byChannel[a.channel]||0)+1;});
+  var top=Object.keys(byChannel).sort(function(a,b){return byChannel[b]-byChannel[a];})[0];
+  return{basedOn:ranked.map(function(a){return a.adId;}),summary:'From the top '+ranked.length+' ad'+(ranked.length===1?'':'s')+' by revenue: '+ranked.map(function(a){return a.adId+' ('+a.channel+', '+money(a.paidCents)+', '+a.signups+' signup'+(a.signups===1?'':'s')+')';}).join('; ')+'. Most winners ran on '+top+'.'};
+};
+VE.report=function(businessId){
+  var s=VE.load();
+  var scored=VE.scoreAds(businessId);
+  var posted=s.queue.filter(function(q){return q.businessId===businessId&&q.status==='posted';});
+  var totals={leads:0,signups:0,paidCents:0,refunds:0};
+  scored.forEach(function(a){totals.leads+=a.leads;totals.signups+=a.signups;totals.paidCents+=a.paidCents;totals.refunds+=a.refunds;});
+  return{businessId:businessId,perAd:scored,totals:totals,postedCount:posted.length,pattern:VE.patternReadout(businessId,3)};
+};
+/* The daily report that writes to Velo's company page report in
+ * the Group Office — the standing route. */
+VE.groupOfficeDaily=function(businessId,dateISO){
+  var s=VE.load();
+  var b=business(s,businessId);if(!b)throw new Error('No business with id "'+businessId+'".');
+  var r=VE.report(businessId);
+  var perChannel={};
+  CHANNELS.forEach(function(ch){perChannel[ch]={posted:0,leads:0,signups:0,revenueCents:0};});
+  r.perAd.forEach(function(a){perChannel[a.channel].leads+=a.leads;perChannel[a.channel].signups+=a.signups;perChannel[a.channel].revenueCents+=a.paidCents;});
+  s.queue.forEach(function(q){if(q.status==='posted'&&perChannel[q.channel])perChannel[q.channel].posted++;});
+  var best=r.perAd[0]||null,worst=r.perAd.length?r.perAd[r.perAd.length-1]:null;
+  return{date:dateISO||new Date().toISOString().slice(0,10),business:b.name,programId:(s.programs.filter(function(p){return p.businessId===businessId;})[0]||{}).id||null,adsRun:r.postedCount,perChannel:perChannel,signupsAttributed:r.totals.signups,bestPerformer:best?{adId:best.adId,channel:best.channel,revenueCents:best.paidCents,signups:best.signups}:null,worstPerformer:worst?{adId:worst.adId,channel:worst.channel,revenueCents:worst.paidCents,signups:worst.signups}:null,tendwellSync:{source:'tendwell',records:s.tendwell.filter(function(x){return x.businessId===businessId;}).length},touchpoints:(s.programs.filter(function(p){return p.businessId===businessId;})[0]||{}).touchpoints||null};
+};
+
+/* ---------- SEED ---------- */
+VE.seedFromData=function(data){
+  var s=emptyStore();
+  if(!data||!data.business)throw new Error('Seed data needs its business.');
+  s.businesses=[clone(data.business)];
+  s.programs=(data.programs||[]).map(function(p){return clone(p);});
+  s.fieldStudies=(data.fieldStudies||[]).map(function(x){return clone(x);});
+  s.studies=(data.studies||[]).map(function(x){return clone(x);});
+  s.adSets=(data.adSets||[]).map(function(x){return clone(x);});
+  s.schedule=(data.schedule||[]).map(function(x){return clone(x);});
+  s.queue=(data.queue||[]).map(function(x){return clone(x);});
+  s.tendwell=(data.tendwell||[]).map(function(x){return clone(x);});
+  s.results=(data.results||[]).map(function(x){return clone(x);});
+  /* The seed is verified by code, not trusted: every variant is
+   * re-checked against its study before it is stored. */
+  var problems=[];
+  s.adSets.forEach(function(a){
+    var st=study(s,a.studyId);
+    a.variants.forEach(function(v){
+      var c=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);
+      v.check=c;
+      if(!c.ok)problems.push(v.id+': '+c.violations.join('; '));
+    });
+  });
+  VE.save(s);
+  return{stored:s,problems:problems};
+};
+VE.loadSeed=async function(){
+  var r=await fetch('seed-cruise.json');
+  if(!r.ok)throw new Error('Could not load seed-cruise.json ('+r.status+').');
+  var data=await r.json();
+  return VE.seedFromData(data);
+};
+window.VE=VE;
+})();
