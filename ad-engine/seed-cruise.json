@@ -215,9 +215,9 @@
       "programId": "velo-cruise-001",
       "name": "cruise-launch-week",
       "createdAt": "2026-12-26T18:00:00-06:00",
-      "status": "draft",
-      "approvedAt": null,
-      "approvedBy": null,
+      "status": "approved",
+      "approvedAt": "2026-12-27T20:04:00.000Z",
+      "approvedBy": "Sam Mac Ford",
       "variants": [
         {
           "id": "fb-a",
