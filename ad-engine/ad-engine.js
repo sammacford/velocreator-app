@@ -341,3 +341,31 @@ VE.loadSeed=async function(){
 };
 window.VE=VE;
 })();
+
+/* ---------- RENDER LESSONS (Dec 26, 2026) ----------
+ * What Render AI (tryrender.ai) does better, brought into Velo as data + rules.
+ * Full comparison: RENDER-COMPARISON.md. These functions use only the public
+ * VE API (VE.load, VE.checkCopy, VE.report), so they sit after the engine's
+ * IIFE and attach to the global VE. Nothing here posts, pauses, or rents
+ * anything on its own. */
+VE.modelRates=function(){return[
+{model:'Veo 3.1',vendor:'Google',route:'Vertex AI / Gemini API',unit:'per second of video, 1080p with audio',rateUsd:0.40,renderCredits:10,verified:true,source:'cloud.google.com/model-garden/pricing',asOf:'2026-12-26'},
+{model:'Veo 3.1 Fast',vendor:'Google',route:'Vertex AI / Gemini API',unit:'per second of video, 1080p with audio',rateUsd:0.12,renderCredits:null,verified:true,source:'cloud.google.com/model-garden/pricing',asOf:'2026-12-26'},
+{model:'Kling 4.0',vendor:'Kuaishou',route:'Kling API (kling.ai)',unit:'per second of video, 1080p',rateUsd:0.23,renderCredits:30,verified:true,source:'kling.ai/dev/pricing',asOf:'2026-12-26'},
+{model:'Seedance 2.5',vendor:'ByteDance',route:'ByteDance / Volcengine API',unit:'per take',rateUsd:null,renderCredits:30,verified:false,source:'not verified from the vendor page',asOf:'2026-12-26'},
+{model:'Omni Flash 1.2',vendor:'Google',route:'Gemini API',unit:'per second of video',rateUsd:0.07,renderCredits:10,verified:true,source:'aistudio.google.com/docs/pricing',asOf:'2026-12-26'},
+{model:'Nano Banana',vendor:'Google',route:'Gemini API',unit:'per image',rateUsd:0.039,renderCredits:5,verified:true,source:'aistudio.google.com/docs/pricing',asOf:'2026-12-26'},
+{model:'GPT Image 2.6',vendor:'OpenAI',route:'OpenAI API',unit:'per 1M output tokens',rateUsd:30,renderCredits:5,verified:true,source:'developers.openai.com/api/docs/pricing',asOf:'2026-12-26'},
+{model:'HeyGen Avatar 6 Pro',vendor:'HeyGen',route:'HeyGen API',unit:'per minute, 1080p',rateUsd:6.00,renderCredits:10,verified:true,source:'Tiffany research, checked Dec 2026',asOf:'2026-12-26'},
+{model:'Muse Video 2',vendor:'Meta',route:'not openly rentable',unit:'per take',rateUsd:null,renderCredits:30,verified:false,source:'not verified from the vendor page',asOf:'2026-12-26'}
+];};
+VE.plannedChannels=function(){return[
+{channel:'tiktok',status:'planned',note:"Short vertical ads. Not connected yet; live wire is Tiffany's connector pass."},
+{channel:'youtube',status:'planned',note:"Shorts + pre-roll. Not connected yet; live wire is Tiffany's connector pass."},
+{channel:'google',status:'planned',note:"Search ads. Not connected yet; live wire is Tiffany's connector pass."},
+{channel:'email',status:'planned',note:"Cold email outreach. Not connected yet; live wire is Tiffany's connector pass."},
+{channel:'postcards',status:'planned',note:"Direct mail postcards. Not connected yet; live wire is Tiffany's connector pass."}
+];};
+VE.autopilotRules=function(){return{checkEveryDays:1,pauseAfterDays:7,pauseWhen:{signups:0,leads:0},remakeTop:2,requireApproval:true,note:'Nothing pauses, remakes, or posts on its own. Every action is a recommendation Sam approves.'};};
+VE.autopilotCheck=function(businessId){var r=VE.report(businessId);var s=VE.load();var rules=VE.autopilotRules();var posted={};s.queue.forEach(function(q){if(q.businessId===businessId&&q.status==='posted'){if(!posted[q.adId]||q.scheduledAt<posted[q.adId])posted[q.adId]=q.scheduledAt;}});var top=null;r.perAd.forEach(function(a){if(posted[a.adId]&&(a.paidCents>0||a.signups>0)&&(!top||a.paidCents>top.paidCents))top=a;});var now=Date.now();var actions=r.perAd.map(function(a){var p=posted[a.adId];if(!p)return{adId:a.adId,channel:a.channel,action:'keep',reason:'Not posted yet — no signal.'};var days=Math.floor((now-Date.parse(p))/86400000);if(a===top)return{adId:a.adId,channel:a.channel,action:'remake',reason:'Top ad by revenue ($'+(a.paidCents/100).toFixed(2)+') — make '+rules.remakeTop+' new versions of it. Needs Sam approval.'};if(a.signups===0&&a.leads===0&&days>=rules.pauseAfterDays)return{adId:a.adId,channel:a.channel,action:'pause',reason:'Posted '+days+' days with no signups and no leads — recommend pausing. Needs Sam approval.'};return{adId:a.adId,channel:a.channel,action:'keep',reason:'Posted '+days+' days, '+a.signups+' signup(s), '+a.leads+' lead(s).'};});return{businessId:businessId,checkedAt:new Date().toISOString(),rules:rules,actions:actions};};
+VE.creativeBrief=function(variantId){var s=VE.load();var v=null,aset=null;s.adSets.forEach(function(a){a.variants.forEach(function(x){if(x.id===variantId){v=x;aset=a;}});});if(!v)throw new Error('No variant with id "'+variantId+'".');var st=null;s.studies.forEach(function(x){if(x.id===aset.studyId)st=x;});if(!st)throw new Error('No study for variant "'+variantId+'".');var isVideo=(v.channel==='facebook'||v.channel==='instagram');var model=isVideo?'Veo 3.1':'Nano Banana';var rate=null;VE.modelRates().forEach(function(r){if(r.model===model)rate=r;});var estCostUsd=isVideo?Math.round(rate.rateUsd*15*100)/100:Math.round(rate.rateUsd*100)/100;var shots=isVideo?[{n:1,seconds:5,visual:v.headline},{n:2,seconds:5,visual:v.body},{n:3,seconds:5,visual:v.cta}]:[{n:1,seconds:15,visual:v.headline+' '+v.body}];var check=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);return{variantId:v.id,channel:v.channel,kind:v.kind,durationSec:15,model:model,modelRoute:rate?rate.route:null,estCostUsd:estCostUsd,shots:check.ok?shots:[],voiceover:[v.headline,v.body],music:'Upbeat licensed party track made for the ad — no named track, no copyrighted song.',captions:[v.headline,v.cta],check:check,ok:check.ok};};
