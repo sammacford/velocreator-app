@@ -1,9 +1,11 @@
-/* Ad Engine tests — in-browser assertions. Runs against a fresh in-memory
-   store (VE.emptyStore with storage disabled) so the seeded demo is untouched.
-   Results render into #out on tests.html. */
+/* Ad Engine tests — in-browser assertions against the real engine API.
+   The engine keeps its store in localStorage (key velo-ad-engine-v1), so
+   the suite saves the current store first, resets, runs, and restores it
+   at the end — the seeded demo is untouched. Results render into #out. */
 (function () {
   'use strict';
   var VE = window.VE;
+  var LS = 'velo-ad-engine-v1';
   var results = [];
   var passed = 0;
   var failed = 0;
@@ -12,6 +14,7 @@
     if (cond) { passed++; results.push('PASS — ' + name); }
     else { failed++; results.push('FAIL — ' + name + (detail ? ' (' + detail + ')' : '')); }
   }
+  function throws(fn) { try { fn(); return false; } catch (e) { return true; } }
 
   var SITE_TEXT = [
     'HOUSTON, WE\'RE TAKING THE PARTY TO SEA.',
@@ -24,117 +27,191 @@
     '28 years of Houston parties'
   ].join('\n');
 
-  var store = VE.emptyStore({ storage: false });
+  var SRC = 'https://smecruise.com/';
+  function cl(kind, value, exact) { return { kind: kind, value: value, exact: exact, source: SRC, observedAt: '2026-12-26', volatile: false }; }
 
-  // --- Intake / extraction ---
-  var claims = VE.extractClaims(SITE_TEXT, 'https://smecruise.com/');
-  check('intake extracts the $88 fee', claims.some(function (c) { return c.value === '$88'; }), JSON.stringify(claims.map(function (c) { return c.value; })));
-  check('intake extracts the Sep 16-20, 2027 dates', claims.some(function (c) { return c.value.indexOf('September 16-20, 2027') === 0; }));
-  check('intake extracts the Carnival Horizon ship', claims.some(function (c) { return c.value === 'Carnival Horizon'; }));
-  check('intake extracts cabins from $668', claims.some(function (c) { return c.value === '$668'; }));
-  check('intake extracts 4 theme parties', claims.some(function (c) { return c.value === '4 theme parties'; }));
-  check('intake extracts Mrz Vybe live', claims.some(function (c) { return c.value === 'Mrz Vybe performing live'; }));
-  check('intake extracts 28 years of Houston parties', claims.some(function (c) { return c.value === '28 years of Houston parties'; }));
-  check('intake never invents a claim', claims.every(function (c) { return SITE_TEXT.indexOf(c.value) !== -1 || c.kind === 'dates'; }));
+  var savedRaw = null;
+  try { savedRaw = localStorage.getItem(LS); } catch (e) {}
+  function restore() {
+    try {
+      if (savedRaw === null) localStorage.removeItem(LS);
+      else localStorage.setItem(LS, savedRaw);
+    } catch (e) {}
+  }
 
-  // --- Compliance: the check itself ---
-  var study = VE.buildStudy({ url: 'https://smecruise.com/', claims: claims, name: 'Test Cruise' });
-  store = VE.save(study, store);
-  check('study stores numbers and priceValues', study.numbers.indexOf('88') !== -1 && study.priceValues.indexOf(88) !== -1, JSON.stringify(study.numbers));
-  check('compliance passes clean copy', VE.checkCopy('Cabins from $668 per person. September 16-20, 2027.', study).ok);
-  check('compliance bans non-refundable', !VE.checkCopy('The fee is non-refundable.', study).ok);
-  check('compliance bans Non-Refundable in any case', !VE.checkCopy('NON-REFUNDABLE fee.', study).ok);
-  check('compliance bans nonrefundable without a hyphen', !VE.checkCopy('nonrefundable', study).ok);
-  check('compliance bans Carnival.com prices', !VE.checkCopy('See Carnival.com for fares.', study).ok);
-  check('compliance bans $88 holds a cabin', !VE.checkCopy('The $88 holds your cabin.', study).ok);
-  check('compliance bans holds-a-cabin $88 in either order', !VE.checkCopy('Pay $88 to hold a cabin.', study).ok);
-  check('compliance bans an invented price', !VE.checkCopy('Cabins from $499 per person.', study).ok);
-  check('compliance bans an invented count', !VE.checkCopy('Join 127 people booked already.', study).ok);
-  check('compliance bans an invented testimonial', !VE.checkCopy('"Best cruise ever!" — Maria', study).ok);
-  check('compliance bans first-person praise', !VE.checkCopy('I loved every minute of it.', study).ok);
-  check('compliance bans the forbidden list', !VE.checkCopy('non-refundable', study).ok);
-
-  // --- Generation: only verified claims and prices ---
-  var gen = VE.generateAdSet(store, study.id, 'test-week');
-  check('generation makes 4 variants', gen.variants.length === 4, String(gen.variants.length));
-  check('generation covers facebook, instagram and website', ['facebook', 'instagram', 'website'].every(function (ch) { return gen.variants.some(function (v) { return v.channel === ch; }); }));
-  check('every generated variant passes the compliance check', gen.variants.every(function (v) { return v.check.ok; }), JSON.stringify(gen.variants.map(function (v) { return v.check.violations; })));
-  check('every generated variant carries full attribution', gen.variants.every(function (v) {
-    return v.attribution && v.attribution.velo_program && v.attribution.velo_ad === v.id && v.attribution.utm_source === 'velo' && v.attribution.link.indexOf('velo_program=') !== -1;
-  }));
-  check('attribution link points at the business URL', gen.variants.every(function (v) { return v.attribution.link.indexOf('https://smecruise.com/?') === 0; }));
-
-  // --- Scheduler: one week, one post a day, no double-booking ---
-  var week = VE.buildWeek(store, gen.id, '2026-12-28');
-  check('scheduler makes 7 slots', week.length === 7, String(week.length));
-  check('scheduler covers Mon-Sun, one per day', (function () {
-    var days = week.map(function (s) { return s.scheduledAt.slice(0, 10); });
-    return new Set(days).size === 7;
-  })());
-  check('scheduler never double-books a channel at one time', (function () {
-    var seen = {};
-    return week.every(function (s) { var k = s.channel + '|' + s.scheduledAt; if (seen[k]) return false; seen[k] = true; return true; });
-  })());
-  check('queue has 7 entries with channel, payload and scheduled time', store.queue.length === 7 && store.queue.every(function (q) { return q.channel && q.payload && q.scheduledAt; }), String(store.queue.length));
-  check('queue entries are held before approval', store.queue.every(function (q) { return q.status === 'held' && q.approved === false; }));
-  check('queue payloads carry the connector', store.queue.every(function (q) { return q.connector === 'tiffany-connectors'; }));
-
-  // --- Approval gate ---
-  check('approval is refused while a variant fails the check', (function () {
-    var bad = VE.generateAdSet(store, study.id, 'bad-week');
-    bad.variants[0].check = { ok: false, violations: ['test'] };
-    var r = VE.approve(store, bad.id);
-    return r.ok === false && r.error.indexOf('check') !== -1;
-  })());
-  var appr = VE.approve(store, gen.id);
-  check('approval flips the set and its queue to ready', appr.ok === true && store.queue.filter(function (q) { return q.adSetId === gen.id; }).every(function (q) { return q.status === 'ready' && q.approved === true; }));
-
-  // --- Tendwell sync: dedupe, attribution, scoring ---
-  var sync1 = VE.syncTendwell(store, [
-    { id: 'tw-1', kind: 'signup', businessId: 'test', programId: 'velo-test-001', adId: 'fb-a', channel: 'facebook', email: 'a@example.invalid', createdAt: '2026-12-26T12:00:00-06:00' },
-    { id: 'tw-2', kind: 'payment', transactionId: 'txn-1', businessId: 'test', programId: 'velo-test-001', adId: 'fb-a', channel: 'facebook', amountCents: 8800, status: 'succeeded', chargedAt: '2026-12-26T12:00:00-06:00' }
-  ]);
-  check('sync stores attributed records', sync1.added === 2, String(sync1.added));
-  var sync2 = VE.syncTendwell(store, [
-    { id: 'tw-1', kind: 'signup', businessId: 'test', programId: 'velo-test-001', adId: 'fb-a', channel: 'facebook', email: 'a@example.invalid', createdAt: '2026-12-26T12:00:00-06:00' },
-    { id: 'tw-2', kind: 'payment', transactionId: 'txn-1', businessId: 'test', programId: 'velo-test-001', adId: 'fb-a', channel: 'facebook', amountCents: 8800, status: 'succeeded', chargedAt: '2026-12-26T12:00:00-06:00' }
-  ]);
-  check('sync dedupes by Tendwell id / transactionId, never merges', sync2.added === 0 && sync2.skipped === 2, JSON.stringify(sync2));
-  check('sync rejects a record with no attribution', VE.syncTendwell(store, [{ id: 'tw-3', kind: 'signup' }]).added === 0);
-  var rep = VE.report(store);
-  check('scoreboard ranks by revenue first', rep.scoreboard[0].variantId === 'fb-a' && rep.scoreboard[0].revenueCents === 8800, JSON.stringify(rep.scoreboard));
-  check('scoreboard counts the signup', rep.scoreboard[0].signups === 1);
-  check('pattern readout comes from top ads only', rep.patterns.indexOf('fb-a') !== -1);
-
-  // --- Group Office daily feed ---
-  var daily = VE.groupOfficeDaily(store, '2026-12-26');
-  check('daily feed carries ads run, per-channel, signups, best/worst', daily.adsRun === 0 && daily.signupsAttributed === 1 && daily.bestPerformer === 'fb-a');
-
-  // --- Seed: the Cruise demo as committed ---
-  var seedOk = false;
-  var seed = null;
   try {
-    var req = new XMLHttpRequest();
-    req.open('GET', './seed-cruise.json', false);
-    req.send(null);
-    seed = JSON.parse(req.responseText);
-    seedOk = req.status === 200;
-  } catch (e) { seedOk = false; }
-  check('seed file loads', seedOk);
-  if (seed) {
-    var seeded = VE.seedFrom(seed);
-    check('seed field study has 5 competitors', seeded.fieldStudies[0] && seeded.fieldStudies[0].competitors.length === 5, String(seeded.fieldStudies[0] && seeded.fieldStudies[0].competitors.length));
-    check('seed ad set has 4 variants across 3 channels', seeded.adSets[0].variants.length === 4 && new Set(seeded.adSets[0].variants.map(function (v) { return v.channel; })).size === 3);
-    check('seed ad set starts draft / unapproved', seeded.adSets[0].status === 'draft' && seeded.adSets[0].approvedAt === null);
-    check('seed queue has 7 entries, all held', seeded.queue.length === 7 && seeded.queue.every(function (q) { return q.status === 'held'; }), String(seeded.queue.length));
-    check('seed demo signup is attributed to fb-a / facebook', seeded.tendwell.some(function (r) { return r.kind === 'signup' && r.adId === 'fb-a' && r.channel === 'facebook' && r.programId === 'velo-cruise-001'; }));
-    check('seed demo payment is $88.00 succeeded', seeded.tendwell.some(function (r) { return r.kind === 'payment' && r.amountCents === 8800 && r.status === 'succeeded'; }));
-    check('seed scoreboard shows fb-a with 1 signup and $88.00', (function () {
-      var r = VE.report(seeded);
-      var row = r.scoreboard.filter(function (x) { return x.variantId === 'fb-a'; })[0];
-      return row && row.signups === 1 && row.revenueCents === 8800;
+    VE.reset();
+
+    // --- Intake ---
+    var biz = VE.intake('Test Cruise', 'https://smecruise.com/');
+    check('intake creates a business with an id', biz && biz.id.indexOf('biz-') === 0 && biz.name === 'Test Cruise');
+    check('intake refuses an empty name', throws(function () { VE.intake('', 'https://smecruise.com/'); }));
+    check('intake refuses a URL without http', throws(function () { VE.intake('X', 'smecruise.com'); }));
+
+    // --- Extraction (regex-based: prices, dates, ships, places) ---
+    var claims = VE.extractClaims(SITE_TEXT, SRC);
+    check('extraction finds the $88 fee', claims.some(function (c) { return c.value === '$88'; }));
+    check('extraction finds cabins from $668', claims.some(function (c) { return c.value === '$668'; }));
+    check('extraction finds the Sep 16-20, 2027 dates', claims.some(function (c) { return c.value === 'September 16-20, 2027'; }));
+    check('extraction finds the Carnival Horizon ship', claims.some(function (c) { return c.value === 'Carnival Horizon'; }));
+    check('extraction finds Galveston and Cozumel', claims.some(function (c) { return c.value === 'Galveston'; }) && claims.some(function (c) { return c.value === 'Cozumel'; }));
+    check('extraction never invents a claim', claims.every(function (c) { return SITE_TEXT.indexOf(c.value) !== -1; }));
+    check('extraction covers prices, dates, ships and places only', claims.every(function (c) { return ['price', 'dates', 'ship', 'place'].indexOf(c.kind) !== -1; }));
+
+    // --- Offer study (verified claims, hand-checked like the seed) ---
+    var studyClaims = [
+      cl('dates', 'September 16-20, 2027', 'September 16-20, 2027 · 4 nights, 5 days'),
+      cl('ship', 'Carnival Horizon', 'Carnival Horizon'),
+      cl('place', 'Galveston to Cozumel', 'Galveston to Cozumel, Mexico, and back to Galveston'),
+      cl('price', '$88', '$88 Entertainment & Event Fee per person — covers the private parties and events'),
+      cl('price', '$668', 'Cabins from $668 per person (Interior); Ocean View from $788; Balcony from $896; Suite from $1,333; per person, double occupancy; taxes & port fees included; gratuities not included'),
+      cl('price', '$172', 'All-Access Pass $172 for outside bookings (booked with Carnival directly or another agent)'),
+      cl('offer', '4 theme parties', '4 theme parties, one ship — Meet & Greet / Kick-Off Party, All White Party, Grown & Sexy All Black Party, A Night in Red, Jersey Party; party dates and times set by Carnival, confirmed 90 days before the cruise'),
+      cl('offer', 'Passion Island excursion', 'Passion Island excursion at no additional charge when booking through Sam Mac Entertainment — open bar, Mexican-style buffet lunch, beach amenities'),
+      cl('dates', 'Sep 16-20, 2027 itinerary', 'Day 1 Thu Sep 16, 2027 Galveston, depart 4 PM; Day 2 Fri Sep 17 at sea; Day 3 Sat Sep 18 Cozumel, Passion Island excursion day; Day 4 Sun Sep 19 at sea; Day 5 Mon Sep 20 Galveston, arrive 8 AM'),
+      cl('offer', 'Mrz Vybe performing live', 'Mrz Vybe performing live'),
+      cl('offer', '28 years of Houston parties', '28 YEARS OF HOUSTON PARTIES — Sam Mac Entertainment founded 28 years ago'),
+      cl('offer', '24-hour confirm', 'We call or text within 24 hours to confirm your cabin and roommate; final payment due May 22, 2027')
+    ];
+    var meta = {
+      sourceUrl: SRC, observedAt: '2026-12-26', observedBy: 'Test',
+      whatItSells: 'A 4-night Houston party cruise — private theme parties at sea for grown folks.',
+      whoFor: 'Houston adults who want the party, not just the cabin.',
+      headline: "Houston, we're taking the party to sea.",
+      sellingPoints: ['4 theme parties, one ship', 'Passion Island excursion included at no additional charge', 'Mrz Vybe performing live'],
+      facts: { dates: 'September 16-20, 2027', ship: 'Carnival Horizon', route: 'Galveston to Cozumel', fee: '$88 Entertainment & Event Fee', cabinsFrom: '$668 per person', liveAct: 'Mrz Vybe performing live', themeParties: '4 theme parties, one ship', excursion: 'Passion Island excursion at no additional charge' },
+      forbidden: ['non-refundable']
+    };
+    var study = VE.buildStudy(biz.id, meta, studyClaims);
+    check('study stores the verified numbers', ['1', '2', '3', '4', '5', '8', '16', '20', '24', '2027'].every(function (n) { return study.numbers.indexOf(n) !== -1; }), JSON.stringify(study.numbers));
+    check('study stores the verified prices', [88, 172, 668].every(function (p) { return study.priceValues.indexOf(p) !== -1; }), JSON.stringify(study.priceValues));
+    check('study refuses empty claims', throws(function () { VE.buildStudy(biz.id, meta, []); }));
+
+    // --- Compliance ---
+    check('compliance passes clean copy', VE.checkCopy(study, 'Cabins from $668 per person. September 16-20, 2027.').ok);
+    check('compliance bans non-refundable', !VE.checkCopy(study, 'The fee is non-refundable.').ok);
+    check('compliance bans Non-Refundable in any case', !VE.checkCopy(study, 'NON-REFUNDABLE fee.').ok);
+    check('compliance bans nonrefundable without a hyphen', !VE.checkCopy(study, 'nonrefundable').ok);
+    check('compliance bans Carnival.com prices', !VE.checkCopy(study, 'See Carnival.com for fares.').ok);
+    check('compliance bans $88 holds a cabin', !VE.checkCopy(study, 'The $88 holds your cabin.').ok);
+    check('compliance bans holds-a-cabin $88 in either order', !VE.checkCopy(study, 'Pay $88 to hold a cabin.').ok);
+    check('compliance bans an invented price', !VE.checkCopy(study, 'Cabins from $499 per person.').ok);
+    check('compliance bans an invented count', !VE.checkCopy(study, 'Join 127 people booked already.').ok);
+    check('compliance bans an invented testimonial', !VE.checkCopy(study, '"Best cruise ever!" — Maria').ok);
+    check('compliance bans first-person praise', !VE.checkCopy(study, 'I loved every minute of it.').ok);
+    check('compliance bans the forbidden list', !VE.checkCopy(study, 'non-refundable').ok);
+
+    // --- Program + field study ---
+    var prog = VE.createProgram(biz.id, { name: 'Test Cruise — Velo program', inviteCode: 'test', referralCode: 'test', rung: 'internal', serviceChargeCents: 0 });
+    check('createProgram stores a program with its referral code', prog && prog.id.indexOf('velo-') === 0 && prog.referralCode === 'test');
+    var fs = VE.buildFieldStudy(biz.id, 'Houston / Galveston party-cruise sellers', [
+      { name: 'Carnival Cruise Line (direct)', site: 'https://www.carnival.com', whatTheySell: 'Same sailings, cabin-only.', audience: 'General buyers.', offer: '4-night Galveston to Cozumel on Carnival Horizon.', angle: 'Ship and sailing choice.', channels: ['carnival.com'], cadence: 'Not directly observed.', sources: ['https://www.carnival.com'], notes: '' },
+      { name: '3rd Coast Hip Hop Voyage', site: 'https://www.3rdcoastcruise.com/', whatTheySell: 'Hip-hop party cruise.', audience: 'Houston hip-hop crowd.', offer: 'Carnival Horizon, Aug 19-23, 2027.', angle: 'Running it back — 2026 sold out.', channels: ['Instagram'], cadence: 'Roughly monthly bursts.', sources: ['https://www.3rdcoastcruise.com/'], notes: '' }
+    ], [{ id: 'gap-1', gap: 'Nobody sells the private parties.', evidence: 'carnival.com, 3rdcoastcruise.com — no private theme parties listed.' }], 'Lead with the private parties; never fight on cabin fare.');
+    check('field study stores its competitors', fs.competitors.length === 2);
+    check('field study refuses a competitor without sources', throws(function () {
+      VE.buildFieldStudy(biz.id, 'x', [{ name: 'No Source Line', site: 'https://example.com', offer: 'o', angle: 'a', sources: [] }], [], '');
+    }));
+
+    // --- Generation ---
+    var gen = VE.generateAdSet(study.id, fs.id, prog.id, 'test-week');
+    check('generation makes 4 variants', gen.variants.length === 4, String(gen.variants.length));
+    check('generation covers facebook, instagram and website', ['facebook', 'instagram', 'website'].every(function (ch) { return gen.variants.some(function (v) { return v.channel === ch; }); }));
+    check('every generated variant passes the compliance check', gen.variants.every(function (v) { return v.check.ok; }), JSON.stringify(gen.variants.map(function (v) { return v.check.violations; })));
+    check('every generated variant carries full attribution', gen.variants.every(function (v) {
+      return v.attribution && v.attribution.velo_program === prog.id && v.attribution.velo_ad === v.id && v.attribution.utm_source === 'velo' && v.attribution.link.indexOf('velo_program=') !== -1;
+    }));
+    check('attribution links point at the business URL', gen.variants.every(function (v) { return v.attribution.link.indexOf('https://smecruise.com/?') === 0; }));
+
+    // --- Scheduler + queue ---
+    var week = VE.buildWeek(gen.id, '2026-12-28');
+    var stored = VE.load();
+    check('scheduler makes 7 slots', week.length === 7, String(week.length));
+    check('scheduler covers Mon-Sun, one per day', (function () {
+      var days = week.map(function (s) { return s.scheduledAt.slice(0, 10); });
+      return new Set(days).size === 7;
     })());
-    check('seed variants re-verify clean on load', seeded.adSets[0].variants.every(function (v) { return VE.checkCopy(v.headline + ' ' + v.body, seeded.studies[0]).ok; }));
+    check('scheduler never double-books a channel at one time', (function () {
+      var seen = {};
+      return week.every(function (s) { var k = s.channel + '|' + s.scheduledAt; if (seen[k]) return false; seen[k] = true; return true; });
+    })());
+    check('queue has 7 entries with channel, payload and scheduled time', stored.queue.length === 7 && stored.queue.every(function (q) { return q.channel && q.payload && q.scheduledAt; }), String(stored.queue.length));
+    check('queue entries are held before approval', stored.queue.every(function (q) { return q.status === 'held' && q.approved === false; }));
+    check('queue payloads carry the connector', stored.queue.every(function (q) { return q.connector === 'tiffany-connectors'; }));
+
+    // --- Approval gate ---
+    stored = VE.load();
+    var storedSet = stored.adSets.filter(function (a) { return a.id === gen.id; })[0];
+    storedSet.variants[0].check = { ok: false, violations: ['test'] };
+    VE.save(stored);
+    check('approval is refused while a variant fails the check', throws(function () { VE.approveAdSet(gen.id); }));
+    stored = VE.load();
+    storedSet = stored.adSets.filter(function (a) { return a.id === gen.id; })[0];
+    storedSet.variants[0].check = { ok: true, violations: [] };
+    VE.save(stored);
+    var appr = VE.approveAdSet(gen.id);
+    stored = VE.load();
+    check('approval flips the set and its queue to ready', appr.status === 'approved' && stored.queue.filter(function (q) { return q.adSetId === gen.id; }).every(function (q) { return q.status === 'ready' && q.approved === true; }));
+
+    // --- Tendwell sync ---
+    var syncPayload = {
+      source: 'tendwell', syncedAt: '2026-12-26T18:00:00-06:00',
+      leads: [],
+      signups: [{ tendwellId: 'tw-1', programId: prog.id, adId: 'fb-a', channel: 'facebook', email: 'a@example.invalid', createdAt: '2026-12-26T12:00:00-06:00' }],
+      payments: [{ transactionId: 'txn-1', tendwellId: 'tw-2', programId: prog.id, adId: 'fb-a', channel: 'facebook', amountCents: 8800, status: 'succeeded', chargedAt: '2026-12-26T12:00:00-06:00' }]
+    };
+    var sync1 = VE.tendwellSync(biz.id, syncPayload);
+    check('sync stores attributed records', sync1.signups === 1 && sync1.payments === 1, JSON.stringify(sync1));
+    var sync2 = VE.tendwellSync(biz.id, syncPayload);
+    check('sync dedupes by Tendwell id / transactionId, never merges', sync2.signups === 0 && sync2.payments === 0 && sync2.duplicates === 2, JSON.stringify(sync2));
+    check('sync rejects a record with no attribution', throws(function () {
+      VE.tendwellSync(biz.id, { source: 'tendwell', signups: [{ tendwellId: 'tw-9' }] });
+    }));
+    check('sync refuses an unnamed source', throws(function () {
+      VE.tendwellSync(biz.id, { source: 'mystery', signups: [] });
+    }));
+
+    // --- Report + Group Office ---
+    var rep = VE.report(biz.id);
+    var fbRow = rep.perAd.filter(function (x) { return x.adId === 'fb-a'; })[0];
+    check('scoreboard ranks by revenue first', rep.perAd[0].adId === 'fb-a' && rep.perAd[0].paidCents === 8800, JSON.stringify(rep.perAd));
+    check('scoreboard counts the signup', fbRow && fbRow.signups === 1);
+    check('pattern readout comes from top ads only', rep.pattern.summary.indexOf('fb-a') !== -1, rep.pattern.summary);
+    var daily = VE.groupOfficeDaily(biz.id, '2026-12-26');
+    check('daily feed carries ads run, per-channel, signups, best performer', daily.adsRun === 0 && daily.signupsAttributed === 1 && daily.bestPerformer && daily.bestPerformer.adId === 'fb-a' && daily.perChannel.facebook.signups === 1, JSON.stringify(daily));
+
+    // --- Seed: the Cruise demo as committed ---
+    var seedOk = false;
+    var seed = null;
+    try {
+      var req = new XMLHttpRequest();
+      req.open('GET', './seed-cruise.json', false);
+      req.send(null);
+      seed = JSON.parse(req.responseText);
+      seedOk = req.status === 200;
+    } catch (e) { seedOk = false; }
+    check('seed file loads', seedOk);
+    if (seed) {
+      var seeded = VE.seedFromData(seed);
+      check('seed verifies clean on load', seeded.problems.length === 0, JSON.stringify(seeded.problems));
+      var sd = seeded.stored;
+      check('seed field study has 5 competitors', sd.fieldStudies[0] && sd.fieldStudies[0].competitors.length === 5, String(sd.fieldStudies[0] && sd.fieldStudies[0].competitors.length));
+      check('seed ad set has 4 variants across 3 channels', sd.adSets[0].variants.length === 4 && new Set(sd.adSets[0].variants.map(function (v) { return v.channel; })).size === 3);
+      check('seed ad set starts draft / unapproved', sd.adSets[0].status === 'draft' && sd.adSets[0].approvedAt === null);
+      check('seed queue has 7 entries, all held', sd.queue.length === 7 && sd.queue.every(function (q) { return q.status === 'held'; }), String(sd.queue.length));
+      check('seed demo signup is attributed to fb-a / facebook', sd.tendwell.some(function (r) { return r.kind === 'signup' && r.adId === 'fb-a' && r.channel === 'facebook' && r.programId === 'velo-cruise-001'; }));
+      check('seed demo payment is $88.00 succeeded', sd.tendwell.some(function (r) { return r.kind === 'payment' && r.amountCents === 8800 && r.status === 'succeeded'; }));
+      check('seed scoreboard shows fb-a with 1 signup and $88.00', (function () {
+        var r = VE.report('cruise');
+        var row = r.perAd.filter(function (x) { return x.adId === 'fb-a'; })[0];
+        return row && row.signups === 1 && row.paidCents === 8800;
+      })());
+      check('seed variants re-verify clean against the study', sd.adSets[0].variants.every(function (v) { return VE.checkCopy(sd.studies[0], v.headline + ' ' + v.body + ' ' + v.cta).ok; }));
+    }
+  } catch (e) {
+    check('suite completed without an unexpected throw', false, e.message);
+  } finally {
+    restore();
   }
 
   var lines = results.slice();
