@@ -43,220 +43,417 @@
           "site": "https://www.carnival.com",
           "whatTheySell": "The same Carnival Horizon sailings from Galveston, sold cabin-only direct.",
           "audience": "General cruise buyers, price-first.",
-          "offer": "4-night Galveston to Cozumel on Carnival Horizon, Sep 16, 2027 — the same sailing SME sells as a group. 21 Galveston sailings in September 2027.",
+          "offer": "4-night Galveston to Cozumel on Carnival Horizon, Sep 16, 2027 — the same sailing SME sells, cabin-only, no private events.",
           "angle": "Ship and sailing choice; cabin only, no private events.",
           "channels": ["carnival.com", "Facebook", "Instagram"],
           "cadence": "Not directly observed in this study — refresh from the page feed before quoting a number.",
-          "sources": ["https://www.carnival.com", "https://www.cruisesheet.com/cruise-lines/carnival-cruise-line/carnival-horizon-september-16-2027/"],
-          "notes": "Fare trackers list the same Sep 16, 2027 sailing from about $443-$491 interior (Dec 2026) — NOT for use in SME ads; our prices only."
+          "sources": ["https://www.carnival.com", "https://www.cruisesheet.com/cruise-lines/carnival-cruise-line/carnival-horizon/2027-09"],
+          "notes": "Fare trackers list the same Sep 16, 2027 sailing from about $443-$491 interior (Dec 2026) — NOT for use in SME ads, which use our prices only. Carnival runs 21 Galveston sailings in Sep 2027."
         },
         {
           "name": "3rd Coast Hip Hop Voyage",
           "site": "https://www.3rdcoastcruise.com/",
-          "whatTheySell": "4-night southern hip-hop cruise — live performances, comedy, DJs, themed parties, grown-folks vibes, H-Town / Dirty South culture.",
+          "whatTheySell": "4-night southern hip-hop cruise — live performances, comedy, DJs, themed parties, group travel.",
           "audience": "Houston / Dirty South hip-hop crowd; adults who sailed the 2026 voyage or missed it.",
-          "offer": "Carnival Horizon, August 19-23, 2027, Galveston to Cozumel. Theme nights 'Welcome to Screwston' (wear purple, Fri Aug 21) and 'This Is 3rd Coast Concert' (2000s theme, Sun Aug 23). Wristband required for private events. No cabin prices on the site — prices only via the TravelJoy booking link.",
-          "angle": "'Running it back' — 2026 sold out; 'if you missed the first one, don't make that mistake twice.' Artist and DJ announcements.",
+          "offer": "Carnival Horizon, August 19-23, 2027, Galveston to Cozumel. Theme nights 'Welcome to Screwston' (wear purple, Fri Aug 21) and 'This Is 3rd Coast Concert' (2000s theme, Sun Aug 23). Wristband pickup Thu Aug 20, Liquid Lounge Deck 5, 12-3 PM; wristband required for private events. Final payment due 5/5/2027; monthly payments required; $25 late fee after 7 days.",
+          "angle": "'Running it back' — 2026 sold out; 'if you missed the first one, don't make that mistake twice.' DJ/artist announcements.",
           "channels": ["3rdcoastcruise.com", "Instagram @3rdcoasthiphopvoyage", "Facebook group"],
-          "cadence": "Instagram: 112 posts, 9,221 followers. Posts Aug 28, Sep 13, Nov 25, Dec 17, 2026 — roughly monthly announcement bursts, not a weekly rhythm.",
+          "cadence": "Instagram: 112 posts, 9,221 followers. Posts Aug 28, Sep 13, Nov 25, Dec 17, 2026 — roughly monthly announcement bursts.",
           "sources": ["https://www.3rdcoastcruise.com/", "https://www.instagram.com/3rdcoasthiphopvoyage/"],
-          "notes": "Same ship and port as SME, one month earlier — the closest head-to-head rival. Their site describes deposits as non-refundable — never repeat that word in ads."
+          "notes": "Instagram posts Aug 28, Sep 13, Nov 25, Dec 17, 2026 — roughly monthly announcement bursts. Angle: 'running it back,' '2026 SOLD OUT,' 'If you missed the first one, don't make that mistake twice.' DJ/artist announcements. Calendar competitor only — not the pattern source for the Cruise ad set (Sam's correction, Dec 26, 2026)."
         },
         {
           "name": "Royal Caribbean",
-          "site": "https://www.royalcaribbean.com",
-          "whatTheySell": "Liberty of the Seas from Galveston — 4, 5 and 9-night Western Caribbean.",
-          "audience": "Families and broad cruise buyers.",
-          "offer": "5-night Western Caribbean (Galveston, Costa Maya, Cozumel), 18 departures in 2027; 4-night Cozumel sailings; 9-night Western Caribbean with Roatan and Grand Cayman.",
-          "angle": "Ship and itinerary — Liberty's amenities, longer sailings, two ports.",
+          "site": "https://www.royalcaribbean.com/",
+          "whatTheySell": "Liberty of the Seas from Galveston — 4/5/9-night Western Caribbean (Cozumel, Costa Maya, Roatan).",
+          "audience": "General cruise buyers, ship-and-amenity-first.",
+          "offer": "18 five-night departures in 2027; fares from about $477 (trackers) — NOT for use in SME ads.",
+          "angle": "Ship and amenities, longer sailings.",
           "channels": ["royalcaribbean.com", "Facebook", "Instagram"],
           "cadence": "Not directly observed in this study — refresh from the page feed before quoting a number.",
-          "sources": ["https://www.royalcaribbean.com/cruise-to/western-caribbean-cruises-from-galveston"],
-          "notes": "No private events, no Houston-party angle."
+          "sources": ["https://www.royalcaribbean.com/cruises/from-galveston-texas"],
+          "notes": "Longer sailings (4/5/9 nights) than SME's 4 nights — SME wins on the private-events angle, not on length."
         },
         {
-          "name": "Tom Joyner Fantastic Voyage (One Voyage)",
-          "site": "https://www.fantasticvoyage.com",
-          "whatTheySell": "7-night adults-only party cruise with a cause.",
-          "audience": "Black grown-folks audience, HBCU supporters.",
-          "offer": "Oct 26 - Nov 1, 2026, Miami, Virgin Voyages Resilient Lady, Caribbean. 'Party with a Purpose' for HBCUs; hosted by Rickey Smiley.",
-          "angle": "The cause plus the party — 7 nights, adults only, Miami.",
-          "channels": ["fantasticvoyage.com", "Facebook", "Instagram"],
-          "cadence": "No 2027 sailing published as of Dec 26, 2026 — no current campaign observed.",
-          "sources": ["https://www.fantasticvoyage.com", "https://www.blackcruiseweek.com/"],
-          "notes": "Last sailed Oct 2026; the 2027 edition is not published yet."
+          "name": "ONE Voyage — Tom Joyner Fantastic Voyage, hosted by Rickey Smiley",
+          "site": "https://onevoyage.blackamericaweb.com/",
+          "whatTheySell": "The Tom Joyner Fantastic Voyage, rebranded ONE Voyage — a 7-night adults-only Black culture cruise hosted by Rickey Smiley, benefiting UNCF / the Tom Joyner Foundation. Last sailed Oct 26-Nov 1, 2026, Virgin Voyages Resilient Lady, Miami.",
+          "audience": "African American adults 35-65 — grown R&B, soul, gospel, and comedy fans; HBCU supporters.",
+          "offer": "7 nights, adults-only; price includes stateroom, entertainment, meals, beverages, gratuities, taxes, fees, and Wi-Fi. Payments only through the online portal or by phone (214-495-1963). No 2027 sailing published as of Dec 26, 2026.",
+          "angle": "PATTERN SOURCE — Host trust (Rickey Smiley), purpose ('Party with a Purpose' for HBCUs), grown music by name: Keith Sweat, Teddy Riley, D.L. Hughley, Wyclef Jean, Doug E. Fresh, Erica Campbell, Karyn White, Eric Benét, J. Brown, Q Parker, Tony Terry, Dave Hollister, Tone Stith, King George, 803 Fresh, Pastor Mike Jr., Jekalyn Carr, Jonathan McReynolds, Cupid, VaShawn Mitchell, LeToya Luckett, Major, EU, T.I., Da Brat & Judy. Programming: Love and R&B, Bimini Beach hosted by Anthony Anderson & Cedric, mental-health session, spades tournament.",
+          "channels": ["Facebook", "Instagram", "TikTok", "YouTube"],
+          "cadence": "Not directly observed — refresh from the page feed.",
+          "sources": ["https://onevoyage.blackamericaweb.com/"],
+          "notes": "The two cruises Sam named are one cruise — the Tom Joyner Fantastic Voyage is now ONE Voyage, hosted by Rickey Smiley. Organizer Reach Media / Urban One. 25 years. fantasticvoyage.com now redirects to an unrelated music page — do not use it."
         },
         {
           "name": "MSC Cruises",
-          "site": "https://www.msccruises.com",
-          "whatTheySell": "MSC Seascape from Galveston — 5 to 7-night Western Caribbean.",
-          "audience": "Price-led family and general buyers.",
-          "offer": "95 departures, 5-7 nights (Cozumel, Costa Maya). 397 Galveston departures in 2027 across 13 ships. Fares from $279 (aggregator, Jan 17, 2027).",
-          "angle": "Big ship, low starting fare.",
+          "site": "https://www.msccruises.com/",
+          "whatTheySell": "Seascape from Galveston — 5-7 night Western Caribbean, big-ship, low-fare.",
+          "audience": "General cruise buyers, price-first.",
+          "offer": "95 departures, 5-7 nights; fares from $279 (aggregator, Jan 17, 2027) — NOT for use in SME ads.",
+          "angle": "Big ship, low fare.",
           "channels": ["msccruises.com", "Facebook", "Instagram"],
           "cadence": "Not directly observed in this study — refresh from the page feed before quoting a number.",
-          "sources": ["https://www.msccruises.com/en-us/cruise-deals/galveston-cruises"],
-          "notes": "Low-fare angle undercuts on cabin price — SME does not fight on cabin price."
+          "sources": ["https://www.msccruises.com/en-us/Cruise-Destinations/Caribbean/Cruises-from-Galveston"],
+          "notes": "397 Galveston departures in 2027 across 13 ships. SME must not fight on cabin price — MSC from $279 undercuts, and trackers undercut further."
+        },
+        {
+          "name": "Festival at Sea",
+          "site": "https://www.festivalatsea.com/",
+          "whatTheySell": "The ORIGINAL Black culture cruise (since 1992), by Blue World Travel. FAS 34: July 24-Aug 1, 2026, 8 nights, Celebrity Reflection, Fort Lauderdale to Cozumel, Roatan, Montego Bay, Grand Cayman. FAS 35: July 23-30, 2027 (sold out / waitlist).",
+          "audience": "African American adults 35-65 and their families — multi-generational, 'We are family'.",
+          "offer": "FAS 34 Standard Interior $2,199 to Penthouse Suite $11,229 per person, double occupancy (sold out); deposits $350-$750 per person by category; monthly payments every 30 days until paid in full.",
+          "angle": "PATTERN SOURCE — Reunion and family energy: '#FASFamily', 'Once you go... then you know!', grandmothers, moms, dads and children passing down the tradition. Grown programming: Celebration Choir and Gospel Brunch, Bid Whist and Dominoes, Steppin' classes, step show, UNCF Bachelor Auction, vow renewal / 'Jump the Broom'. Past performers: Boyz II Men, Charlie Wilson, Kem, Ledisi, The Isley Brothers, Babyface, Fantasia, Anthony Hamilton.",
+          "channels": ["Facebook", "Instagram", "YouTube"],
+          "cadence": "Not directly observed — refresh from the page feed.",
+          "sources": ["https://www.festivalatsea.com/"],
+          "notes": "Founder/owner Patricia Nicholson Yarbrough; 34 sailings and counting. Their site describes deposits as non-refundable — never repeat in SME ads."
+        },
+        {
+          "name": "Soul Train Cruise — Fall 2027",
+          "site": "https://fall.soultraincruise.com/",
+          "whatTheySell": "Fall Soul Train Cruise, Nov 6-13, 2027, 7 nights, Holland America, Fort Lauderdale to St. Maarten to Antigua. Host Tony Cornelius. 50+ live performances, 2,000 fans.",
+          "audience": "African American adults 35-65 — classic soul, funk, and R&B fans.",
+          "offer": "Interior $3,095 new guest / $3,050 past guest per person, double occupancy, taxes, fees, and gratuities included; deposits $400-$600 per person; Flex Pay up to 16 months or SVL interest-free monthly billing; 18+ only.",
+          "angle": "PATTERN SOURCE — Legacy and the good life: 'Celebrate the Good Life', 'The Hippest Trip at Sea'. Lineup by name: Bell Biv DeVoe, Jimmy Jam & Terry Lewis, Stephanie Mills, Dru Hill, Ohio Players, Zapp Band, Ruben Studdard (Luther tribute), Lenny Williams, Force MDs, Keith Washington, Sugarhill Gang, Bar-Kays. Programming: artist Q&A, dance lessons with original Soul Train dancers, vow renewal ceremony, theme nights.",
+          "channels": ["Facebook", "Instagram", "YouTube"],
+          "cadence": "Not directly observed — refresh from the page feed.",
+          "sources": ["https://fall.soultraincruise.com/"],
+          "notes": "Their site states all payments are non-refundable — never repeat in SME ads."
+        },
+        {
+          "name": "I Need Luv Cruise",
+          "site": "https://www.rtbineedluvcruise.com/",
+          "whatTheySell": "I Need Luv Cruise by Rock The Bells / Sixthman, Nov 15-19, 2027, 4 days, Norwegian Jewel, Miami to Nassau. R&B romance cruise.",
+          "audience": "African American adults 35-65, couples and grown R&B fans.",
+          "offer": "4-day R&B cruise, Miami to Nassau; lineup by name (see angle). Referral program; countdown on the site.",
+          "angle": "PATTERN SOURCE — Grown R&B romance: 'R&B hits different at sea'; 'Come for the music. Stay for whatever happens next. Whether you're coupled up, open to meeting someone...' Lineup: Tank, Xscape, Jagged Edge, Mýa, Ginuwine, K. Michelle, Eric Benét, Kenny Lattimore, Melanie Fiona, Eric Bellinger, Ace Hood, Kindred the Family Soul, J. Brown, Arkose.",
+          "channels": ["Facebook", "TikTok", "Spotify"],
+          "cadence": "Not directly observed — refresh from the page feed.",
+          "sources": ["https://www.rtbineedluvcruise.com/"],
+          "notes": "Channels include TikTok and Spotify — the only mature peer with TikTok visible on its site."
+        },
+        {
+          "name": "The Old School Cruise (Bobby Brown)",
+          "site": "https://www.theoldschoolcruise.com/",
+          "whatTheySell": "Bobby Brown's Old School Cruise, May 8-13, 2027, 5 nights, Carnival Panorama, Long Beach to Cabo San Lucas. SOLD OUT.",
+          "audience": "African American adults 35-65 — old-school R&B, funk, and soul fans.",
+          "offer": "EZ payment plan from $119/month; includes 5-night cruise, fine dining meals & all-day eateries, all concerts and events, nonstop shipboard entertainment, dedicated cabin attendant.",
+          "angle": "PATTERN SOURCE — Memory and value: 'The Songs That Bring Back Memories'; 'We sell out every year because we deliver the greatest experiences'. Lineup: Bobby Brown, The Temptations, The Whispers, Arrested Development, Tower of Power, Zapp, War, Deniece Williams, Rose Royce, Cherrelle, Brick, Dazz Band, Evelyn \"Champagne\" King, Stone City Band, Baby Bash, Sly Slick & Wicked, The Notations, The Delfonics Experience feat. Norman Carter.",
+          "channels": ["Facebook", "Instagram", "YouTube"],
+          "cadence": "Not directly observed — refresh from the page feed.",
+          "sources": ["https://www.theoldschoolcruise.com/"],
+          "notes": "Payment plan is the headline: 'starts at just $119/month'. Phone 888-639-8880."
         }
       ],
       "gaps": [
         {
-          "id": "gap-parties",
-          "gap": "Nobody in the field sells the private parties. The big lines sell ship and price; 3rd Coast sells hip-hop scarcity on the same ship. SME's 4 theme parties, the Passion Island excursion included, and the All Access Pass included with the $88 fee are the only private-events offer in the field.",
-          "evidence": "smecruise.com (offer study) vs carnival.com, 3rdcoastcruise.com, royalcaribbean.com, msccruises.com — none lists private theme parties included in the fare."
+          "id": "gap-combo",
+          "text": "Nobody in the field sells SME's combination: Houston-grown group + 4 private theme parties + Passion Island included + All Access Pass included with the $88 fee + 28 years of Houston parties + a live headliner (Mrz Vybe).",
+          "evidence": ["https://smecruise.com/", "https://www.carnival.com", "https://www.3rdcoastcruise.com/"]
         },
         {
-          "id": "gap-cadence",
-          "gap": "Nobody posts weekly. 3rd Coast posts in monthly announcement bursts (Aug 28, Sep 13, Nov 25, Dec 17, 2026). A steady 7-post week beats sporadic bursts.",
-          "evidence": "3rd Coast Instagram @3rdcoasthiphopvoyage, 112 posts."
+          "id": "gap-ship",
+          "text": "The big lines sell ship + price; 3rd Coast sells hip-hop scarcity on the same ship a month earlier; Fantastic Voyage sells the cause + 7 nights from Miami. SME wins on the private-events angle and the Houston-grown story.",
+          "evidence": ["https://www.carnival.com", "https://www.3rdcoastcruise.com/", "https://onevoyage.blackamericaweb.com/"]
         },
         {
-          "id": "gap-houston",
-          "gap": "Nobody is Houston-grown. 28 years of Houston parties is SME's alone.",
-          "evidence": "smecruise.com — '28 YEARS OF HOUSTON PARTIES'."
+          "id": "gap-mature",
+          "text": "The mature-crowd sellers all lead with a trusted host, reunion/family energy, and grown R&B/soul/gospel by name — and they all put monthly payment plans up front. 3rd Coast is the only seller aimed at a younger hip-hop crowd. SME matches the mature pattern (28 years, Sam and Cherie hosting, Mrz Vybe live) and is the only one of them sailing from Galveston.",
+          "evidence": ["https://onevoyage.blackamericaweb.com/", "https://www.festivalatsea.com/", "https://fall.soultraincruise.com/", "https://www.rtbineedluvcruise.com/", "https://www.theoldschoolcruise.com/"]
         }
       ],
-      "beatPlan": "Lead every ad with the private parties (the field's blind spot), price only with our prices ($88 fee, cabins from $668), post a steady 7-post week while 3rd Coast posts monthly bursts, and never fight on cabin fare (MSC from $279) or ship (same Horizon)."
+      "beatPlan": "Lead with host trust (Sam Mac Ford and Cherie Ford), reunion energy, and the grown music — the ONE Voyage / Festival at Sea / Soul Train pattern — not 3rd Coast's hip-hop nightlife angle. 3rd Coast stays a calendar competitor only (same ship, one month earlier). Price only with our prices ($88 fee, cabins from $668); post a steady 7-post week; never fight on cabin fare or ship."
     }
   ],
   "studies": [
     {
       "id": "st-cruise",
       "businessId": "cruise",
+      "fieldStudyId": "fs-cruise",
       "createdAt": "2026-12-26T18:00:00-06:00",
-      "sourceUrl": "https://smecruise.com/",
-      "observedAt": "2026-12-26",
-      "observedBy": "Live read of smecruise.com, Dec 26, 2026",
-      "whatItSells": "A 4-night Houston party cruise — private theme parties at sea for grown folks.",
-      "whoFor": "Houston adults who want the party, not just the cabin — the Sam Mac Entertainment crowd, 28 years running.",
+      "observedBy": "smecruise.com",
+      "whatItSells": "A 4-night Houston party cruise",
+      "whoFor": "African American grown folks — the mature crowd Sam named, adults in their late thirties through their mid-sixties, who grew up on R&B and soul and want a Houston party at sea with people they know and trust.",
       "headline": "Houston, we're taking the party to sea.",
       "sellingPoints": [
         "4 theme parties, one ship",
-        "Passion Island excursion included at no additional charge",
+        "Passion Island excursion at no additional charge",
+        "28 years of Houston parties",
         "Mrz Vybe performing live",
-        "All Access Pass included with the $88 Entertainment & Event Fee",
-        "28 years of Houston parties"
+        "Cabins from $668 per person",
+        "Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties"
       ],
-      "facts": {
-        "dates": "September 16-20, 2027",
-        "ship": "Carnival Horizon",
-        "route": "Galveston to Cozumel",
-        "fee": "$88 Entertainment & Event Fee",
-        "cabinsFrom": "$668 per person",
-        "liveAct": "Mrz Vybe performing live",
-        "themeParties": "4 theme parties, one ship",
-        "excursion": "Passion Island excursion at no additional charge"
-      },
+      "numbers": [1, 2, 3, 4, 5, 8, 16, 20, 22, 24, 28, 90, 2027],
+      "priceValues": [88, 172, 668, 788, 896, 1333],
+      "forbidden": ["non-refundable", "nonrefundable", "carnival.com", "holds a cabin", "holds your cabin"],
       "claims": [
         {"id": "c1", "kind": "dates", "value": "September 16-20, 2027", "exact": "September 16-20, 2027 · 4 nights, 5 days", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
         {"id": "c2", "kind": "ship", "value": "Carnival Horizon", "exact": "Carnival Horizon", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c3", "kind": "place", "value": "Galveston to Cozumel", "exact": "Galveston to Cozumel, Mexico, and back to Galveston", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c4", "kind": "price", "value": "$88", "exact": "$88 Entertainment & Event Fee per person — covers the private parties and events", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c5", "kind": "price", "value": "$668", "exact": "Cabins from $668 per person (Interior); Ocean View from $788; Balcony from $896; Suite from $1,333; per person, double occupancy; taxes & port fees included; gratuities not included", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c6", "kind": "price", "value": "$172", "exact": "All-Access Pass $172 for outside bookings (booked with Carnival directly or another agent)", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c7", "kind": "offer", "value": "4 theme parties", "exact": "4 theme parties, one ship — Meet & Greet / Kick-Off Party, All White Party, Grown & Sexy All Black Party, A Night in Red, Jersey Party; party dates and times set by Carnival, confirmed 90 days before the cruise", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c8", "kind": "offer", "value": "Passion Island excursion", "exact": "Passion Island excursion at no additional charge when booking through Sam Mac Entertainment — open bar, Mexican-style buffet lunch, beach amenities", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c9", "kind": "dates", "value": "Sep 16-20, 2027 itinerary", "exact": "Day 1 Thu Sep 16, 2027 Galveston, depart 4:00 PM; Day 2 Fri Sep 17 at sea; Day 3 Sat Sep 18 Cozumel, Passion Island excursion day; Day 4 Sun Sep 19 at sea; Day 5 Mon Sep 20 Galveston, arrive 8:00 AM", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c10", "kind": "offer", "value": "Mrz Vybe performing live", "exact": "Mrz Vybe performing live", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c11", "kind": "offer", "value": "28 years of Houston parties", "exact": "28 YEARS OF HOUSTON PARTIES — Sam Mac Entertainment founded 28 years ago", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c12", "kind": "offer", "value": "VIP hosts", "exact": "VIP hosts: Sam Mac Ford, Cherie Ford, Terrance Wright, KG Smooth, Mrz Vybe, Damian Valentine, Rico Davis, Horace Robinson, O'Brien Caldwell, Larry Thompson", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c13", "kind": "offer", "value": "24-hour confirm", "exact": "We call or text within 24 hours to confirm your cabin and roommate; final payment due May 22, 2027", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
-        {"id": "c14", "kind": "count", "value": "127 people booked", "exact": "127 people booked and counting toward 300", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": true},
-        {"id": "c15", "kind": "contact", "value": "713-701-2122", "exact": "Call 713-701-2122, info@smecruise.com", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false}
-      ],
-      "forbidden": ["non-refundable"],
-      "numbers": ["1", "2", "3", "4", "5", "8", "16", "20", "22", "24", "28", "90", "2027"],
-      "priceValues": [88, 172, 668, 788, 896, 1333]
+        {"id": "c3", "kind": "route", "value": "Galveston to Cozumel", "exact": "Galveston to Cozumel", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c4", "kind": "cabinFrom", "value": "Cabins from $668 per person", "exact": "Cabins from $668 per person", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c5", "kind": "fee", "value": "$88 Entertainment & Event Fee", "exact": "$88 Entertainment & Event Fee", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c6", "kind": "pass", "value": "All-Access Pass $172 for outside bookings", "exact": "All-Access Pass $172 for outside bookings", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c7", "kind": "parties", "value": "4 theme parties, one ship", "exact": "4 theme parties, one ship", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c8", "kind": "excursion", "value": "Passion Island excursion at no additional charge", "exact": "Passion Island excursion at no additional charge", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c9", "kind": "itinerary", "value": "Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel. Day 4 at sea. Day 5 Galveston, arrive 8 AM.", "exact": "Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel. Day 4 at sea. Day 5 Galveston, arrive 8 AM.", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c10", "kind": "liveAct", "value": "Mrz Vybe performing live", "exact": "Mrz Vybe performing live", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c11", "kind": "years", "value": "28 years of Houston parties", "exact": "28 years of Houston parties", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c12", "kind": "hosts", "value": "Hosted by Sam Mac Ford and Cherie Ford", "exact": "Hosted by Sam Mac Ford and Cherie Ford", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c13", "kind": "confirm", "value": "we call or text within 24 hours to confirm your cabin", "exact": "we call or text within 24 hours to confirm your cabin", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c14", "kind": "paymentDue", "value": "Final payment due May 22, 2027", "exact": "Final payment due May 22, 2027", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false},
+        {"id": "c15", "kind": "contact", "value": "Call 713-701-2122, info@smecruise.com", "exact": "Call 713-701-2122, info@smecruise.com", "source": "https://smecruise.com/", "observedAt": "2026-12-26", "volatile": false}
+      ]
     }
   ],
   "adSets": [
     {
-      "id": "as-cruise-001",
+      "id": "set-cruise-001",
       "businessId": "cruise",
       "studyId": "st-cruise",
       "fieldStudyId": "fs-cruise",
       "programId": "velo-cruise-001",
       "name": "cruise-new-year-week",
-      "status": "draft",
       "createdAt": "2026-12-26T18:00:00-06:00",
+      "status": "draft",
       "approvedAt": null,
+      "approvedBy": null,
       "variants": [
         {
           "id": "fb-a",
           "channel": "facebook",
           "kind": "announcement",
           "headline": "Houston, we're taking the party to sea.",
-          "body": "September 16-20, 2027 · 4 nights, 5 days · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+          "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
           "cta": "Reserve my cabin",
-          "creative": "Site banner image — dance floor, all-white party.",
-          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c13"],
-          "beatsField": "The field sells ship and price; nobody sells the private parties.",
-          "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "facebook", "utm_campaign": "cruise-new-year-week", "utm_content": "fb-a", "velo_program": "velo-cruise-001", "velo_ad": "fb-a", "velo_channel": "facebook", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"},
-          "check": {"ok": true, "violations": []}
+          "creative": "Host-front photo — Sam Mac Ford and Cherie Ford with the Houston crowd, warm light, no stock faces.",
+          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c11", "c12"],
+          "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook",
+          "check": {"ok": true, "problems": []}
         },
         {
           "id": "fb-b",
           "channel": "facebook",
           "kind": "itinerary",
           "headline": "Five days. Two sea days. One island.",
-          "body": "September 16-20, 2027. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — Passion Island excursion at no additional charge. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from $668 per person.",
-          "cta": "See the itinerary",
-          "creative": "Itinerary card — ship leaving Galveston, Cozumel beach.",
-          "claimsUsed": ["c1", "c3", "c5", "c8", "c9"],
-          "beatsField": "The field sells ship and price; nobody sells the private parties.",
-          "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "facebook", "utm_campaign": "cruise-new-year-week", "utm_content": "fb-b", "velo_program": "velo-cruise-001", "velo_ad": "fb-b", "velo_channel": "facebook", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook"},
-          "check": {"ok": true, "violations": []}
+          "body": "September 16-20, 2027. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — Passion Island excursion at no additional charge. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events.",
+          "cta": "Reserve my cabin",
+          "creative": "Itinerary card — ship leaving Galveston, Cozumel beach, Passion Island.",
+          "claimsUsed": ["c1", "c3", "c4", "c5", "c8", "c9"],
+          "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook",
+          "check": {"ok": true, "problems": []}
         },
         {
           "id": "ig-a",
           "channel": "instagram",
           "kind": "caption",
           "headline": "Houston, we're taking the party to sea.",
-          "body": "4 theme parties, one ship. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
+          "body": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
           "cta": "Link in bio",
-          "creative": "Ship at golden hour + party lights, no stock faces.",
-          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10"],
-          "beatsField": "The field sells ship and price; nobody sells the private parties.",
-          "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "instagram", "utm_campaign": "cruise-new-year-week", "utm_content": "ig-a", "velo_program": "velo-cruise-001", "velo_ad": "ig-a", "velo_channel": "instagram", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"},
-          "check": {"ok": true, "violations": []}
+          "creative": "Ship at golden hour + party lights, grown crowd dancing, no stock faces.",
+          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c10", "c11"],
+          "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram",
+          "check": {"ok": true, "problems": []}
         },
         {
           "id": "web-a",
           "channel": "website",
-          "kind": "promo-slot",
+          "kind": "promo",
           "headline": "Houston, we're taking the party to sea.",
-          "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. Cabins from $668 per person.",
+          "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. 28 years of Houston parties. Cabins from $668 per person.",
           "cta": "Reserve my cabin",
           "creative": "Home-page promo slot on the business site.",
-          "claimsUsed": ["c1", "c2", "c3", "c5", "c7"],
-          "beatsField": "The field sells ship and price; nobody sells the private parties.",
-          "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "website", "utm_campaign": "cruise-new-year-week", "utm_content": "web-a", "velo_program": "velo-cruise-001", "velo_ad": "web-a", "velo_channel": "website", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website"},
-          "check": {"ok": true, "violations": []}
+          "claimsUsed": ["c1", "c2", "c3", "c4", "c5", "c7", "c11"],
+          "beatsField": "Copies the ONE Voyage / Festival at Sea pattern — host trust, reunion energy, grown music — not the hip-hop nightlife angle.",
+          "attribution": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website",
+          "check": {"ok": true, "problems": []}
         }
       ]
     }
   ],
   "schedule": [
-    {"id": "sl-1", "adSetId": "as-cruise-001", "variantId": "web-a", "channel": "website", "scheduledAt": "2026-12-28T09:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-2", "adSetId": "as-cruise-001", "variantId": "fb-a", "channel": "facebook", "scheduledAt": "2026-12-29T18:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-3", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "scheduledAt": "2026-12-30T18:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-4", "adSetId": "as-cruise-001", "variantId": "fb-b", "channel": "facebook", "scheduledAt": "2026-12-31T18:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-5", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "scheduledAt": "2027-01-01T18:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-6", "adSetId": "as-cruise-001", "variantId": "fb-a", "channel": "facebook", "scheduledAt": "2027-01-02T11:00:00-06:00", "note": "Week of 2026-12-28"},
-    {"id": "sl-7", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "scheduledAt": "2027-01-03T11:00:00-06:00", "note": "Week of 2026-12-28"}
+    {"id": "s-1", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-28", "time": "09:00", "channel": "website", "variantId": "web-a"},
+    {"id": "s-2", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-29", "time": "18:00", "channel": "facebook", "variantId": "fb-a"},
+    {"id": "s-3", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-30", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
+    {"id": "s-4", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2026-12-31", "time": "18:00", "channel": "facebook", "variantId": "fb-b"},
+    {"id": "s-5", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-01", "time": "18:00", "channel": "instagram", "variantId": "ig-a"},
+    {"id": "s-6", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-02", "time": "11:00", "channel": "facebook", "variantId": "fb-a"},
+    {"id": "s-7", "businessId": "cruise", "adSetId": "set-cruise-001", "day": "2027-01-03", "time": "11:00", "channel": "instagram", "variantId": "ig-a"}
   ],
   "queue": [
-    {"id": "q-1", "scheduleId": "sl-1", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "web-a", "channel": "website", "payload": {"channel": "website", "site": "smecruise.com", "slot": "home-page promo", "headline": "Houston, we're taking the party to sea.", "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. Cabins from $668 per person.", "cta": "Reserve my cabin", "href": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "website", "utm_campaign": "cruise-new-year-week", "utm_content": "web-a", "velo_program": "velo-cruise-001", "velo_ad": "web-a", "velo_channel": "website", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website"}}, "scheduledAt": "2026-12-28T09:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-2", "scheduleId": "sl-2", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "fb-a", "channel": "facebook", "payload": {"channel": "facebook", "page": "Sam Mac Entertainment — Facebook Page", "message": "Houston, we're taking the party to sea.\n\nSeptember 16-20, 2027 · 4 nights, 5 days · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook", "cta": "Reserve my cabin", "media": "Site banner image — dance floor, all-white party.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "facebook", "utm_campaign": "cruise-new-year-week", "utm_content": "fb-a", "velo_program": "velo-cruise-001", "velo_ad": "fb-a", "velo_channel": "facebook", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"}}, "scheduledAt": "2026-12-29T18:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-3", "scheduleId": "sl-3", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "payload": {"channel": "instagram", "account": "Sam Mac Entertainment — Instagram", "caption": "4 theme parties, one ship. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.", "linkInBio": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram", "media": "Ship at golden hour + party lights, no stock faces.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "instagram", "utm_campaign": "cruise-new-year-week", "utm_content": "ig-a", "velo_program": "velo-cruise-001", "velo_ad": "ig-a", "velo_channel": "instagram", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"}}, "scheduledAt": "2026-12-30T18:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-4", "scheduleId": "sl-4", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "fb-b", "channel": "facebook", "payload": {"channel": "facebook", "page": "Sam Mac Entertainment — Facebook Page", "message": "Five days. Two sea days. One island.\n\nSeptember 16-20, 2027. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — Passion Island excursion at no additional charge. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from $668 per person.", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook", "cta": "See the itinerary", "media": "Itinerary card — ship leaving Galveston, Cozumel beach.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "facebook", "utm_campaign": "cruise-new-year-week", "utm_content": "fb-b", "velo_program": "velo-cruise-001", "velo_ad": "fb-b", "velo_channel": "facebook", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook"}}, "scheduledAt": "2026-12-31T18:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-5", "scheduleId": "sl-5", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "payload": {"channel": "instagram", "account": "Sam Mac Entertainment — Instagram", "caption": "4 theme parties, one ship. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.", "linkInBio": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram", "media": "Ship at golden hour + party lights, no stock faces.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "instagram", "utm_campaign": "cruise-new-year-week", "utm_content": "ig-a", "velo_program": "velo-cruise-001", "velo_ad": "ig-a", "velo_channel": "instagram", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"}}, "scheduledAt": "2027-01-01T18:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-6", "scheduleId": "sl-6", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "fb-a", "channel": "facebook", "payload": {"channel": "facebook", "page": "Sam Mac Entertainment — Facebook Page", "message": "Houston, we're taking the party to sea.\n\nSeptember 16-20, 2027 · 4 nights, 5 days · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook", "cta": "Reserve my cabin", "media": "Site banner image — dance floor, all-white party.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "facebook", "utm_campaign": "cruise-new-year-week", "utm_content": "fb-a", "velo_program": "velo-cruise-001", "velo_ad": "fb-a", "velo_channel": "facebook", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"}}, "scheduledAt": "2027-01-02T11:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."},
-    {"id": "q-7", "scheduleId": "sl-7", "businessId": "cruise", "adSetId": "as-cruise-001", "variantId": "ig-a", "channel": "instagram", "payload": {"channel": "instagram", "account": "Sam Mac Entertainment — Instagram", "caption": "4 theme parties, one ship. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.", "linkInBio": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram", "media": "Ship at golden hour + party lights, no stock faces.", "attribution": {"ref": "cruise", "utm_source": "velo", "utm_medium": "instagram", "utm_campaign": "cruise-new-year-week", "utm_content": "ig-a", "velo_program": "velo-cruise-001", "velo_ad": "ig-a", "velo_channel": "instagram", "link": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"}}, "scheduledAt": "2027-01-03T11:00:00-06:00", "status": "held", "approved": false, "connector": "tiffany-connectors", "note": "Ready to fire via Tiffany's connectors — nothing posts on its own."}
+    {
+      "id": "q-1",
+      "scheduleId": "s-1",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "web-a",
+      "channel": "website",
+      "scheduledAt": "2026-12-28T15:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "website",
+        "headline": "Houston, we're taking the party to sea.",
+        "body": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 4 theme parties, one ship. 28 years of Houston parties. Cabins from $668 per person.",
+        "cta": "Reserve my cabin",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=website&utm_campaign=cruise-new-year-week&utm_content=web-a&velo_program=velo-cruise-001&velo_ad=web-a&velo_channel=website"
+      }
+    },
+    {
+      "id": "q-2",
+      "scheduleId": "s-2",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "fb-a",
+      "channel": "facebook",
+      "scheduledAt": "2026-12-30T00:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "facebook",
+        "headline": "Houston, we're taking the party to sea.",
+        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+        "cta": "Reserve my cabin",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
+      }
+    },
+    {
+      "id": "q-3",
+      "scheduleId": "s-3",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "ig-a",
+      "channel": "instagram",
+      "scheduledAt": "2026-12-31T00:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "instagram",
+        "headline": "Houston, we're taking the party to sea.",
+        "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
+        "cta": "Link in bio",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+      }
+    },
+    {
+      "id": "q-4",
+      "scheduleId": "s-4",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "fb-b",
+      "channel": "facebook",
+      "scheduledAt": "2027-01-01T00:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "facebook",
+        "headline": "Five days. Two sea days. One island.",
+        "message": "September 16-20, 2027. Day 1 Galveston, depart 4 PM. Day 2 at sea. Day 3 Cozumel — Passion Island excursion at no additional charge. Day 4 at sea. Day 5 Galveston, arrive 8 AM. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events.",
+        "cta": "Reserve my cabin",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-b&velo_program=velo-cruise-001&velo_ad=fb-b&velo_channel=facebook"
+      }
+    },
+    {
+      "id": "q-5",
+      "scheduleId": "s-5",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "ig-a",
+      "channel": "instagram",
+      "scheduledAt": "2027-01-02T00:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "instagram",
+        "headline": "Houston, we're taking the party to sea.",
+        "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
+        "cta": "Link in bio",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+      }
+    },
+    {
+      "id": "q-6",
+      "scheduleId": "s-6",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "fb-a",
+      "channel": "facebook",
+      "scheduledAt": "2027-01-02T17:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "facebook",
+        "headline": "Houston, we're taking the party to sea.",
+        "message": "September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties. 4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events and starts your booking — we call or text within 24 hours to confirm your cabin.",
+        "cta": "Reserve my cabin",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=facebook&utm_campaign=cruise-new-year-week&utm_content=fb-a&velo_program=velo-cruise-001&velo_ad=fb-a&velo_channel=facebook"
+      }
+    },
+    {
+      "id": "q-7",
+      "scheduleId": "s-7",
+      "businessId": "cruise",
+      "adSetId": "set-cruise-001",
+      "variantId": "ig-a",
+      "channel": "instagram",
+      "scheduledAt": "2027-01-03T17:00:00.000Z",
+      "status": "held",
+      "connector": "tiffany-connectors",
+      "payload": {
+        "channel": "instagram",
+        "headline": "Houston, we're taking the party to sea.",
+        "caption": "4 theme parties, one ship — All White, Grown & Sexy All Black, A Night in Red, Jersey Party. Mrz Vybe performing live. September 16-20, 2027 · Carnival Horizon · Galveston to Cozumel. 28 years of Houston parties. Cabins from $668 per person. The $88 Entertainment & Event Fee covers the private parties and events. Link in bio.",
+        "cta": "Link in bio",
+        "url": "https://smecruise.com/?ref=cruise&utm_source=velo&utm_medium=instagram&utm_campaign=cruise-new-year-week&utm_content=ig-a&velo_program=velo-cruise-001&velo_ad=ig-a&velo_channel=instagram"
+      }
+    }
   ],
   "tendwell": [
-    {"id": "demo-signup-001", "kind": "signup", "tendwellId": "tw-demo-001", "source": "demo-seed", "businessId": "cruise", "programId": "velo-cruise-001", "adId": "fb-a", "channel": "facebook", "name": "Demo Signup (seeded example)", "email": "demo@example.invalid", "createdAt": "2026-12-26T12:00:00-06:00", "syncedAt": "2026-12-26T18:00:00-06:00", "note": "DEMO — seeded example, not a real signup. Shows the attribution chain end to end."},
-    {"id": "demo-pay-001", "kind": "payment", "tendwellId": "tw-demo-pay-001", "transactionId": "demo-txn-001", "source": "demo-seed", "businessId": "cruise", "programId": "velo-cruise-001", "adId": "fb-a", "channel": "facebook", "amountCents": 8800, "status": "succeeded", "chargedAt": "2026-12-26T12:00:00-06:00", "syncedAt": "2026-12-26T18:00:00-06:00", "note": "DEMO — $88 Entertainment & Event Fee paid via Stripe, seeded example."}
+    {
+      "id": "tw-demo-001",
+      "type": "signup",
+      "source": "demo-seed",
+      "syncedAt": "2026-12-26T18:00:00-06:00",
+      "businessId": "cruise",
+      "programId": "velo-cruise-001",
+      "adId": "fb-a",
+      "channel": "facebook",
+      "email": "demo@example.invalid",
+      "demo": true
+    },
+    {
+      "id": "tw-demo-002",
+      "type": "payment",
+      "source": "demo-seed",
+      "syncedAt": "2026-12-26T18:00:00-06:00",
+      "businessId": "cruise",
+      "programId": "velo-cruise-001",
+      "adId": "fb-a",
+      "channel": "facebook",
+      "transactionId": "demo-txn-001",
+      "amountCents": 8800,
+      "status": "succeeded",
+      "note": "The $88 Entertainment & Event Fee via Stripe.",
+      "demo": true
+    }
   ],
-  "results": []
+  "results": [
+    {
+      "id": "res-demo-001",
+      "businessId": "cruise",
+      "programId": "velo-cruise-001",
+      "adId": "fb-a",
+      "channel": "facebook",
+      "leads": 0,
+      "signups": 1,
+      "paidCents": 8800,
+      "refunds": [],
+      "source": "demo-seed",
+      "demo": true
+    }
+  ]
 }
