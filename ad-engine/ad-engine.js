@@ -399,8 +399,8 @@ VE.workingModels=function(){return[
 VE.avatarGate=function(){return{status:'not-tested',offersSurfaced:false,rule:'Avatar quality must be tested on real Black presenters (skin tones, hair, real lighting) before Velo promises avatar presenters to any client.',testPlan:['Record real Black presenters in real lighting (indoor and outdoor)','Generate the same lines on HeyGen Avatar 6 Pro and Avatar V','Judge skin tones, hair, lip-sync and lighting against the real footage','Pass only if the avatar holds up side by side with the real presenter — otherwise no avatar offer'],note:'Do not surface avatar offers to clients before this gate passes.'};};
 // Channel plan: the adopted phasing. Organic test month first; Meta is the first paid channel, only after Sam judges the month successful.
 VE.channelPlan=function(){return[
-{channel:'facebook',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Dec 28, 2026; first paid channel only after Sam judges the month successful.'},
-{channel:'instagram',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Dec 28, 2026; first paid channel only after Sam judges the month successful.'},
+{channel:'facebook',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Jan 4, 2027; first paid channel only after Sam judges the month successful.'},
+{channel:'instagram',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Jan 4, 2027; first paid channel only after Sam judges the month successful.'},
 {channel:'website',status:'live-organic',phase:'test-month',paid:false,note:'Promo slot on the business site, organic.'},
 {channel:'youtube',status:'organic',phase:'day-one',paid:false,note:'The same vertical video runs free on YouTube Shorts from day one — organic repurpose + retargeting layer.'},
 {channel:'tiktok',status:'planned',phase:'later',paid:false,note:'Not connected yet; live wire is Tiffany\'s connector pass.'},
