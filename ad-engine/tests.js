@@ -2,7 +2,7 @@
    The engine keeps its store in localStorage (key velo-ad-engine-v1), so
    the suite saves the current store first, resets, runs, and restores it
    at the end — the seeded demo is untouched. Results render into #out. */
-async (function () {
+(async function () {
   'use strict';
   var VE = window.VE;
   var LS = 'velo-ad-engine-v1';
