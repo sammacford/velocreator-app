@@ -2,7 +2,7 @@
 
 **Why this exists:** connecting a finished website to the whole machine must never again take two or three days of improvisation. When the next website is done, Tiffany connects everything and it runs on its own. Sam may start the next website on Tuesday Dec 29, 2026 — by then this is plug-and-play.
 
-**Derived from:** the Cruise's real connection inventory. Every wire the Cruise actually needed becomes a template step below. Cruise inventory: smecruise.com · Velo program `velo-cruise-001` · 9-competitor field study · Brand Kit `bk-cruise-001` · offer study `cruise-study-001` · 4-variant ad set (fb-a, fb-b, ig-a, web-a) · Dec 28, 2026–Jan 3, 2027 week · 7 held queue entries · Tendwell demo signup + $88 demo payment · Samo (calls) + AnswerGate (messages) touchpoints · Group Office daily report.
+**Derived from:** the Cruise's real connection inventory. Every wire the Cruise actually needed becomes a template step below. Cruise inventory: smecruise.com · Velo program `velo-cruise-001` · 9-competitor field study · Brand Kit `bk-cruise-001` · offer study `st-cruise` · 4-variant ad set (fb-a, fb-b, ig-a, web-a) · Jan 4–10, 2027 week · 7 held queue entries · Tendwell demo signup + $88 demo payment · Samo (calls) + AnswerGate (messages) touchpoints · Group Office daily report.
 
 **The machine lives at:** repo `sammacford/velocreator-app`, module `ad-engine/` (`ad-engine.js`, `seed-cruise.json`, `ui.js`, `tests.html`).
 
@@ -68,9 +68,9 @@ The checklist is designed to run in ONE working pass — a single sitting, in or
 
 ## 4. Proof rule
 
-The Cruise launch on Monday Dec 28, 2026 is this playbook's live proof. Any step Monday exposes as missing or wrong gets written into this playbook the same day, marked as a Cruise lesson:
+The Cruise launch on Monday Jan 4, 2027 is this playbook's live proof. Any step Monday exposes as missing or wrong gets written into this playbook the same day, marked as a Cruise lesson:
 
-> Cruise lesson — Dec 28, 2026: …
+> Cruise lesson — Jan 4, 2027: …
 
 Nothing from Monday stays as hallway knowledge. If it is not in this file, it did not happen.
 
