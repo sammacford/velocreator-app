@@ -73,7 +73,7 @@ Open `ad-engine/tests.html` in a browser. The suite runs against the real engine
 
 - **Claim extraction is narrow by design.** `VE.extractClaims` finds prices, dates, ships, and places from page text. Other verified claims (party counts, live acts, years in business) are added as hand-checked claims with their source, as the seed does. A study built from extraction alone can fail generation if its facts use numbers no claim carries — the generator reports the failing check plainly instead of inventing.
 - **The engine's functions keep their own store.** They load/save localStorage themselves and take no store argument; `VE.save` returns nothing. The UI and tests reload with `VE.load()` after a change.
-- **`VE.buildWeek` times** are built from a Monday in `America/Chicago` and then set in the browser's local time; in a US Central browser the scheduled times are exact.
+- **`VE.buildWeek` times** are computed in UTC from the Monday in `America/Chicago` (Central standard time, UTC-6), so they do not depend on the viewer's timezone. The anchor is standard time; a week spanning a daylight-saving change would need a DST-aware anchor (follow-up).
 - **The UI works on the first business in the store.** Intake adds a business; the seeded demo is the first business after a reset.
 - **Live wires are Tiffany's.** Posting, the Tendwell API, and the channel connections are not live in this build — the queue, payloads, attribution tags, and sync payloads are ready for them.
 
