@@ -198,7 +198,7 @@
       var sd = seeded.stored;
       check('seed field study has 9 competitors', sd.fieldStudies[0] && sd.fieldStudies[0].competitors.length === 9, String(sd.fieldStudies[0] && sd.fieldStudies[0].competitors.length));
       check('seed ad set has 4 variants across 3 channels', sd.adSets[0].variants.length === 4 && new Set(sd.adSets[0].variants.map(function (v) { return v.channel; })).size === 3);
-      check('seed ad set starts draft / unapproved', sd.adSets[0].status === 'draft' && sd.adSets[0].approvedAt === null);
+      check('seed ad set is approved by Sam', sd.adSets[0].status === 'approved' && sd.adSets[0].approvedAt === '2026-12-27T20:04:00.000Z' && sd.adSets[0].approvedBy === 'Sam Mac Ford');
       check('seed queue has 7 entries, all held', sd.queue.length === 7 && sd.queue.every(function (q) { return q.status === 'held'; }), String(sd.queue.length));
       check('seed demo signup is attributed to fb-a / facebook', sd.tendwell.some(function (r) { return r.kind === 'signup' && r.adId === 'fb-a' && r.channel === 'facebook' && r.programId === 'velo-cruise-001'; }));
       check('seed demo payment is $88.00 succeeded', sd.tendwell.some(function (r) { return r.kind === 'payment' && r.amountCents === 8800 && r.status === 'succeeded'; }));
