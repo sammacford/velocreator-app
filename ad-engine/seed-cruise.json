@@ -185,7 +185,7 @@
         "Cabins from $668 per person",
         "Hosted by Sam Mac Ford and Cherie Ford — 28 years of Houston parties"
       ],
-      "numbers": [1, 2, 3, 4, 5, 8, 16, 20, 22, 24, 28, 90, 2027],
+      "numbers": ["1", "2", "3", "4", "5", "8", "16", "20", "22", "24", "28", "90", "2027"],
       "priceValues": [88, 172, 668, 788, 896, 1333],
       "forbidden": ["non-refundable", "nonrefundable", "carnival.com", "holds a cabin", "holds your cabin"], "facts": {"dates": "September 16-20, 2027", "ship": "Carnival Horizon", "route": "Galveston to Cozumel", "fee": "$88 Entertainment & Event Fee", "cabinsFrom": "Cabins from $668 per person", "liveAct": "Mrz Vybe performing live", "themeParties": "4 theme parties, one ship", "excursion": "Passion Island excursion at no additional charge", "hosts": "Hosted by Sam Mac Ford and Cherie Ford", "years": "28 years of Houston parties"},
       "claims": [
@@ -415,7 +415,7 @@
   "tendwell": [
     {
       "id": "tw-demo-001",
-      "type": "signup",
+      "kind": "signup",
       "source": "demo-seed",
       "syncedAt": "2026-12-26T18:00:00-06:00",
       "businessId": "cruise",
@@ -427,7 +427,7 @@
     },
     {
       "id": "tw-demo-002",
-      "type": "payment",
+      "kind": "payment",
       "source": "demo-seed",
       "syncedAt": "2026-12-26T18:00:00-06:00",
       "businessId": "cruise",
