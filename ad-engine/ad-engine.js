@@ -214,7 +214,7 @@ VE.buildWeek=function(adSetId,mondayISO){
   var set=byId(s.adSets,adSetId);if(!set)throw new Error('No ad set with id "'+adSetId+'".');
   var mon=new Date(mondayISO+'T00:00:00-06:00');
   if(isNaN(mon.getTime()))throw new Error('Give the week as a Monday date, YYYY-MM-DD.');
-  function at(day,hour){var d=new Date(mon.getTime());d.setDate(d.getDate()+day);d.setHours(hour,0,0,0);return d.toISOString();}
+  function at(day,hour){var p=mondayISO.split('-');var base=Date.UTC(+p[0],+p[1]-1,+p[2],6,0,0);return new Date(base+day*86400000+hour*3600000).toISOString();}
   function vid(id){for(var i=0;i<set.variants.length;i++)if(set.variants[i].id===id)return set.variants[i];return null;}
   var plan=[{day:0,hour:9,channel:'website',variantId:'web-a'},{day:1,hour:18,channel:'facebook',variantId:'fb-a'},{day:2,hour:18,channel:'instagram',variantId:'ig-a'},{day:3,hour:18,channel:'facebook',variantId:'fb-b'},{day:4,hour:18,channel:'instagram',variantId:'ig-a'},{day:5,hour:11,channel:'facebook',variantId:'fb-a'},{day:6,hour:11,channel:'instagram',variantId:'ig-a'}];
   var made=[];
