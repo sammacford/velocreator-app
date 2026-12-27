@@ -176,7 +176,7 @@ VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
   var st=study(s,studyId);if(!st)throw new Error('No offer study with id "'+studyId+'".');
   var fs=fieldStudy(s,fieldStudyId);if(!fs)throw new Error('No field study with id "'+fieldStudyId+'" — nobody builds until the field is studied.');
   var prog=program(s,programId);if(!prog)throw new Error('No Velo program with id "'+programId+'" — attribution needs its program id.');
-  var f=st.facts||{};
+  var bk=null;(s.brandKits||[]).forEach(function(k){if(k.businessId===st.businessId&&!bk)bk=k;});if(!bk)throw new Error('No Brand Kit — build the Brand Kit first (Brand Kit is the input every creative generation passes through).');var f=st.facts||{};
   var gap=(fs.gaps&&fs.gaps[0]&&fs.gaps[0].gap)||'The field sells ship and price; nobody sells the private events.';
   function variant(id,channel,kind,headline,body,cta,creative,beatsField,claimsUsed){
     var check=VE.checkCopy(st,(headline+' '+body+' '+cta));
