@@ -1,0 +1,84 @@
+# Velo Ad Engine
+
+The missing half of Velo Creator. A business puts its website into Velo; Velo studies the site, creates the ads, and schedules and posts them — to the business's website, its Instagram, and its Facebook Page — then studies which ads work and reports results.
+
+## Flow (Sam's order)
+
+1. **Intake** — the business enters its website URL. Velo fetches the site's pages and extracts the real offer (`VE.intake`, `VE.fetchSite`, `VE.extractClaims`). The browser usually cannot fetch another site directly (CORS), so the fetch is attempted honestly and falls back to pasted page text; nothing is invented to fill the gap. The live fetch runs server-side in Tiffany's connector later.
+2. **Field study** — Velo studies the competition first: the top sellers in the field, what they advertise, which offers and angles they run, where they post, and how often (`VE.buildFieldStudy`). Nobody builds until we have seen the top five. Every field claim is sourced from something visible; a competitor without sources is refused.
+3. **Offer study** — a stored study of the business: what it sells, who it is for, the strongest selling points, and the exact claims verified from the site (`VE.buildStudy`). Nothing invented — no claim that is not on the site or in the program's verified facts.
+4. **Create** — ad sets built to BEAT the field, from the offer study and the field study's gaps (`VE.generateAdSet`). Copy variants plus creative direction, sized for Facebook Page, Instagram, and a promo slot on the business's own website. Every variant is checked before it can be approved.
+5. **Schedule** — a one-week posting calendar, one post a day (`VE.buildWeek`).
+6. **Queue** — per-channel posting payloads, held until Sam approves the ad set (`VE.approveAdSet`, `VE.queuePayload`). Nothing posts publicly on its own; the queue fires through Tiffany's connectors (`connector: "tiffany-connectors"`).
+7. **Report** — results per ad, scored from Tendwell records (`VE.report`, `VE.scoreAds`, `VE.patternReadout`), and a daily report for Velo's Group Office page (`VE.groupOfficeDaily`).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `ad-engine.js` | The engine. Store, intake, field study, offer study, compliance check, attribution, generation, approval gate, schedule, queue, Tendwell sync/scoring, report, Group Office daily feed, seed loading. No dependencies; `window.VE`. |
+| `seed-cruise.json` | The seeded Cruise demo: business, program, field study (5 competitors), offer study (15 claims), ad set (4 variants), 7 schedule slots, 7 held queue entries, 2 demo Tendwell records. |
+| `index.html` + `ui.js` | The module page and its rendering/wiring. Tabs: Intake, Field study, Offer study, Ad sets, Schedule, Queue, Results, Group Office. |
+| `nav.js` | Injects an "Ad Engine" link into the Velo app header nav (clones the app's own `.nav-link`, watches for the React-rendered nav). Loaded from the app shell. |
+| `tests.html` + `tests.js` | In-browser test suite. See below. |
+
+## Data model
+
+Store key: `velo-ad-engine-v1` (localStorage). Collections: `businesses`, `programs`, `fieldStudies`, `studies`, `adSets`, `schedule`, `queue`, `tendwell`, `results`.
+
+- **Program** (`VE.createProgram`): id (e.g. `velo-cruise-001`), `inviteCode`/`referralCode`, rung (`internal` for group businesses, $0 service charge), and `touchpoints`: calls route to the business's **Samo** profile, messages route to its **AnswerGate** queue.
+- **Field study**: competitors (`name`, `site`, `whatTheySell`, `audience`, `offer`, `angle`, `channels`, `cadence`, `sources`, `notes`), `gaps` with evidence, `beatPlan`.
+- **Offer study**: `whatItSells`, `whoFor`, `headline`, `sellingPoints`, `facts`, `claims` (each `text`/`source`/`observedAt`/`volatile`), `forbidden`, `numbers`, `priceValues`.
+- **Ad set**: variants (`id`, `channel`, `kind`, `headline`, `body`, `cta`, `creative`, `claimsUsed`, `beatsField`, `attribution`, `check`). Status `draft` until Sam approves; approval flips queued posts from `held` to `ready`.
+- **Queue entry**: `scheduleId`, `businessId`, `adSetId`, `variantId`, `channel`, `payload`, `scheduledAt`, `status`, `connector`.
+- **Tendwell record**: `kind` (`lead`/`signup`/`payment`), `tendwellId`/`transactionId`, `programId`, `adId`, `channel`, `source`, `syncedAt`; payments carry `amountCents` and Stripe `status`.
+
+## Hard rules (enforced in code by `VE.checkCopy`)
+
+A variant that fails the check cannot be approved, and the generator throws if its own copy fails. The rules:
+
+- Never the words "non-refundable" / "nonrefundable" (any case).
+- Never claim the $88 Entertainment & Event Fee holds a cabin (either word order).
+- Never Carnival.com prices — our prices only: every `$` amount must be in the study's `priceValues`.
+- No invented counts: every bare number must be in the study's `numbers`. Volatile claims (e.g. a booking count that changes daily) are excluded from the allowed lists, so they can never appear in ads.
+- No invented testimonials, quoted praise, or first-person praise.
+- Nothing from the study's `forbidden` list.
+
+Times in generated copy are written "4 PM" / "8 AM" (never "4:00 PM") so no stray `00` digit group trips the number check.
+
+## Attribution (Tendwell is the book of record)
+
+Every ad link carries: `?ref=<program referralCode>&utm_source=velo&utm_medium=<channel>&utm_campaign=<campaign>&utm_content=<variantId>&velo_program=<programId>&velo_ad=<variantId>&velo_channel=<channel>` — business, campaign, ad, channel, and Velo program id, so nothing arrives anonymous.
+
+The results loop runs on real records: `VE.tendwellSync(businessId, payload)` takes a sync payload `{source: 'tendwell' | 'demo-seed', leads: [], signups: [], payments: []}`. The handshake follows the app's own engine (extracted from Tendwell's creator module): attribution locks at the first paid subscription and does not move; charges dedupe on `transactionId`, never merged; every result record names its source; ads rank by revenue first, then signups, then leads; the pattern readout reads only the top winners and invents nothing. Until Tiffany connects the live Tendwell API, records arrive as sync payloads with their source named — the same rule the app already uses for trends and post results. The live wires to Tendwell's API and the channels are Tiffany's verification pass.
+
+## The seeded Cruise demo
+
+Open `ad-engine/` in the app (or the "Ad Engine" link in the app header). The store loads empty; use **Reset to the seeded Cruise demo** on the Intake tab (or open the page fresh — `ui.js` does not auto-seed; the reset button loads `seed-cruise.json` through `VE.loadSeed`). The demo covers the full flow:
+
+- **Business:** The Houston Party Cruise, https://smecruise.com/ — $88 Entertainment & Event Fee, Sep 16–20, 2027, Carnival Horizon, Galveston–Cozumel. Cabins from $668 per person.
+- **Field study:** Carnival (direct), 3rd Coast Hip Hop Voyage, Royal Caribbean, Tom Joyner Fantastic Voyage, MSC Cruises — with live offers, angles, channels, and cadence, each with its sources. The beat plan: lead with the private parties (the field's blind spot), price only with our prices, post a steady 7-post week while 3rd Coast posts in monthly bursts.
+- **Offer study:** 15 claims verified from smecruise.com (read live Dec 26, 2026). The booking-count claim is marked volatile and never used in ads.
+- **Ad set `cruise-new-year-week`:** 4 variants (fb-a announcement, fb-b itinerary, ig-a caption, web-a promo slot), all check-passed, starting **draft / unapproved**.
+- **Schedule:** Mon Dec 28, 2026 – Sun Jan 3, 2027 (America/Chicago): Mon 9:00 AM website, Tue 6:00 PM Facebook (fb-a), Wed 6:00 PM Instagram (ig-a), Thu 6:00 PM Facebook (fb-b), Fri 6:00 PM Instagram (ig-a), Sat 11:00 AM Facebook (fb-a), Sun 11:00 AM Instagram (ig-a). Queue entries are **held** until Sam approves the ad set (Approve button on the Ad sets tab).
+- **Results:** one DEMO signup (`demo-signup-001`, attributed to fb-a / facebook / `velo-cruise-001`) and one DEMO $88.00 succeeded Stripe payment (`demo-pay-001`, txn `demo-txn-001`). Both are labelled DEMO everywhere and are examples, not real signups. The scoreboard shows fb-a with 1 signup and $88.00 revenue; everything else is zero — nothing has posted.
+
+**Correction on the record:** an earlier research note flagged a "mismatch" because Sep 16–20, 2027 and $88 were not found on 3rd Coast's site. That is not a mismatch — those figures belong to smecruise.com (client #1), not to 3rd Coast; they were verified from smecruise.com. 3rd Coast's own sailing is Aug 19–23, 2027, and its site publishes no cabin prices.
+
+## Tests
+
+Open `ad-engine/tests.html` in a browser. The suite runs against the real engine API and covers intake, claim extraction, the study, every compliance rule (including negative tests), generation (only verified claims/prices, full attribution), the scheduler (7 slots, one per day, no double-booking), the queue (approval gate, payloads, connector), Tendwell sync (dedupe, attribution required, unnamed source refused), scoring/report/Group Office, and the seed as committed (5 competitors, 4 variants across 3 channels, 7 held queue entries, demo signup + $88 payment, clean re-verification). The suite saves the current store, resets, runs, and restores the store at the end, so the seeded demo is untouched. It prints `N passed, M failed` and `SUITE GREEN` / `SUITE RED`.
+
+## Known limitations (honest, not hidden)
+
+- **Claim extraction is narrow by design.** `VE.extractClaims` finds prices, dates, ships, and places from page text. Other verified claims (party counts, live acts, years in business) are added as hand-checked claims with their source, as the seed does. A study built from extraction alone can fail generation if its facts use numbers no claim carries — the generator reports the failing check plainly instead of inventing.
+- **The engine's functions keep their own store.** They load/save localStorage themselves and take no store argument; `VE.save` returns nothing. The UI and tests reload with `VE.load()` after a change.
+- **`VE.buildWeek` times** are built from a Monday in `America/Chicago` and then set in the browser's local time; in a US Central browser the scheduled times are exact.
+- **The UI works on the first business in the store.** Intake adds a business; the seeded demo is the first business after a reset.
+- **Live wires are Tiffany's.** Posting, the Tendwell API, and the channel connections are not live in this build — the queue, payloads, attribution tags, and sync payloads are ready for them.
+
+## Deployment notes
+
+- The app shell is a Vite SPA (`index.html` loads `/assets/index-*.js`). The Ad Engine is a self-contained folder, `ad-engine/`, plain JS, no dependencies, wired in with one script tag in the shell: `<script src="/ad-engine/nav.js" defer></script>`.
+- The repo holds only the production build (no source, no test suite of its own); this module is the exception, with its own tests above.
+- The custom domain `velocreator.sammacmall.com` returned a Chrome certificate/privacy error in this browser on Dec 26, 2026, while plain `http://` loaded fine. That is a pre-existing deployment observation, not part of this build.
