@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Engine — VeloCreator</title>
+<style>
+:root{--ink:#1d1a16;--muted:#6b6259;--gold:#b98a2f;--cream:#f7f2e9;--card:#fff;--line:#e7ddcb;--green:#2f7d4f;--amber:#8a6d1d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:22px}
+header p{margin:0;color:var(--muted)}
+header a{color:var(--gold);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:20px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+nav.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+section.card h2{margin:0 0 8px;font-size:20px}
+section.card h3{margin:16px 0 6px;font-size:16px}
+p.lede{color:var(--muted);margin-top:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;border:1px solid var(--line);background:#fff}
+.pill.ok{color:var(--green);border-color:#bcdcc4;background:#eef7f0}
+.pill.held{color:var(--amber);border-color:#e3d3a2;background:#fbf6e3}
+.pill.bad{color:#9c2b2b;border-color:#ecc;background:#fdf0f0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+label{display:block;margin:10px 0 4px;font-weight:700}
+input[type=url],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+textarea{min-height:120px}
+button.go{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button.approve{background:var(--green);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+pre{background:#faf6ee;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap}
+code{background:#faf6ee;padding:1px 5px;border-radius:4px}
+.variant{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.variant h4{margin:0 0 4px}
+.claim{font-size:13px;color:var(--muted)}
+footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Ad Engine</h1>
+<p>Velo studies the field, studies the business, writes the ads, schedules them, queues them, and reports what worked.</p>
+<a href="/">← Back to VeloCreator</a>
+</header>
+<main>
+<nav class="tabs" id="tabs" aria-label="Ad Engine sections"></nav>
+<div id="view"></div>
+</main>
+<footer>
+<p>Nothing posts publicly on its own. Sam approves the first ad set before anything fires; queued posts go out through Tiffany's connectors. Tendwell is the book of record — every lead and signup carries the business, campaign, ad, channel and Velo program id. Live wires to Tendwell's API and the channels are Tiffany's verification pass; until then, records carry their source and demo records are labelled DEMO.</p>
+</footer>
+<script src="./ad-engine.js"></script>
+<script src="./ui.js"></script>
+</body>
+</html>
