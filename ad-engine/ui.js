@@ -287,7 +287,7 @@
         + '<p><strong>' + esc(v.headline) + '</strong></p><p>' + esc(v.body) + '</p>'
         + '<p>CTA: ' + esc(v.cta) + ' · Creative: ' + esc(v.creative) + '</p>'
         + '<p class="claim">Built to beat the field: ' + esc(v.beatsField) + '</p>'
-        + '<p class="claim">Attribution link: <code>' + esc(v.attribution.link) + '</code></p></div>';
+        + '<p class="claim">Attribution link: <code>' + esc(typeof v.attribution === 'string' ? v.attribution : (v.attribution && v.attribution.link)) + '</code></p></div>';
     }).join('');
     if (s.status !== 'approved') {
       inner2 += '<p><button class="approve" id="approveBtn">Approve this ad set (Sam)</button> <span class="muted small">Approval flips the queued posts from held to ready. Nothing posts on its own — the queue fires through Tiffany\'s connectors.</span></p><p id="approveMsg" class="muted small"></p>';
