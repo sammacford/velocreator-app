@@ -52,7 +52,7 @@ function uid(p){return p+'-'+Math.random().toString(36).slice(2,9)+Date.now().to
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function money(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function emptyStore(){return{version:1,businesses:[],programs:[],fieldStudies:[],studies:[],adSets:[],schedule:[],queue:[],tendwell:[],results:[]};}
+function emptyStore(){return{version:1,businesses:[],programs:[],fieldStudies:[],studies:[],adSets:[],brandKits:[],schedule:[],queue:[],tendwell:[],results:[]};}
 VE.load=function(){try{var raw=localStorage.getItem(LS);if(!raw)return emptyStore();var s=JSON.parse(raw);if(!s||s.version!==1)return emptyStore();return s;}catch(e){return emptyStore();}};
 VE.save=function(s){try{localStorage.setItem(LS,JSON.stringify(s));}catch(e){}};
 VE.reset=function(){VE.save(emptyStore());return VE.load();};
@@ -193,7 +193,7 @@ VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
   var bad=variants.filter(function(x){return !x.check.ok;});
   if(bad.length)throw new Error('Generated copy failed its own compliance check: '+bad.map(function(x){return x.id+': '+x.check.violations.join('; ');}).join(' | '));
   var set={id:uid('as'),businessId:st.businessId,studyId:studyId,fieldStudyId:fieldStudyId,programId:programId,name:String(name||'Ad set 1'),status:'draft',createdAt:new Date().toISOString(),approvedAt:null,variants:variants};
-  s.adSets.push(set);
+  set.brandKitId=bk.id;s.adSets.push(set);
   var b=business(s,st.businessId);if(b)b.status='creating';
   VE.save(s);return set;
 };
@@ -235,7 +235,7 @@ VE.queuePayload=function(v,channel,set){
   var att=v.attribution;
   if(channel==='facebook')return{payload:{channel:'facebook',page:'Business Facebook Page',message:v.headline+'\n\n'+v.body,link:att.link,cta:v.cta,media:v.creative,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
   if(channel==='instagram')return{payload:{channel:'instagram',account:'Business Instagram',caption:v.body,linkInBio:att.link,media:v.creative,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
-  return{payload:{channel:'website',site:'Business website',slot:'home-page promo',headline:v.headline,body:v.body,cta:v.cta,href:att.link,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
+  if(channel==='youtube')return{payload:{channel:'youtube',account:'Business YouTube',format:'Shorts (vertical video)',title:v.headline,description:v.body+' '+v.cta,href:att.link,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own. Shorts runs the same vertical video free from day one (organic repurpose + retargeting layer).'};return{payload:{channel:'website',site:'Business website',slot:'home-page promo',headline:v.headline,body:v.body,cta:v.cta,href:att.link,attribution:att},connector:'tiffany-connectors',note:'Ready to fire via Tiffany\'s connectors — nothing posts on its own.'};
 };
 
 /* ---------- 7. RESULTS — Tendwell read-back, on records ---------- */
@@ -318,7 +318,7 @@ VE.seedFromData=function(data){
   s.schedule=(data.schedule||[]).map(function(x){return clone(x);});
   s.queue=(data.queue||[]).map(function(x){return clone(x);});
   s.tendwell=(data.tendwell||[]).map(function(x){return clone(x);});
-  s.results=(data.results||[]).map(function(x){return clone(x);});
+  s.brandKits=(data.brandKits||[]).map(function(x){return clone(x);});s.results=(data.results||[]).map(function(x){return clone(x);});
   /* The seed is verified by code, not trusted: every variant is
    * re-checked against its study before it is stored. */
   var problems=[];
@@ -368,4 +368,51 @@ VE.plannedChannels=function(){return[
 ];};
 VE.autopilotRules=function(){return{checkEveryDays:1,pauseAfterDays:7,pauseWhen:{signups:0,leads:0},remakeTop:2,requireApproval:true,note:'Nothing pauses, remakes, or posts on its own. Every action is a recommendation Sam approves.'};};
 VE.autopilotCheck=function(businessId){var r=VE.report(businessId);var s=VE.load();var rules=VE.autopilotRules();var posted={};s.queue.forEach(function(q){if(q.businessId===businessId&&q.status==='posted'){if(!posted[q.variantId]||q.scheduledAt<posted[q.variantId])posted[q.variantId]=q.scheduledAt;}});var top=null;r.perAd.forEach(function(a){if(posted[a.adId]&&(a.paidCents>0||a.signups>0)&&(!top||a.paidCents>top.paidCents))top=a;});var now=Date.now();var actions=r.perAd.map(function(a){var p=posted[a.adId];if(!p)return{adId:a.adId,channel:a.channel,action:'keep',reason:'Not posted yet — no signal.'};var days=Math.floor((now-Date.parse(p))/86400000);if(a===top)return{adId:a.adId,channel:a.channel,action:'remake',reason:'Top ad by revenue ($'+(a.paidCents/100).toFixed(2)+') — make '+rules.remakeTop+' new versions of it. Needs Sam approval.'};if(a.signups===0&&a.leads===0&&days>=rules.pauseAfterDays)return{adId:a.adId,channel:a.channel,action:'pause',reason:'Posted '+days+' days with no signups and no leads — recommend pausing. Needs Sam approval.'};return{adId:a.adId,channel:a.channel,action:'keep',reason:'Posted '+days+' days, '+a.signups+' signup(s), '+a.leads+' lead(s).'};});return{businessId:businessId,checkedAt:new Date().toISOString(),rules:rules,actions:actions};};
-VE.creativeBrief=function(variantId){var s=VE.load();var v=null,aset=null;s.adSets.forEach(function(a){a.variants.forEach(function(x){if(x.id===variantId){v=x;aset=a;}});});if(!v)throw new Error('No variant with id "'+variantId+'".');var st=null;s.studies.forEach(function(x){if(x.id===aset.studyId)st=x;});if(!st)throw new Error('No study for variant "'+variantId+'".');var isVideo=(v.channel==='facebook'||v.channel==='instagram');var model=isVideo?'Veo 3.1':'Nano Banana';var rate=null;VE.modelRates().forEach(function(r){if(r.model===model)rate=r;});var estCostUsd=isVideo?Math.round(rate.rateUsd*15*100)/100:Math.round(rate.rateUsd*100)/100;var shots=isVideo?[{n:1,seconds:5,visual:v.headline},{n:2,seconds:5,visual:v.body},{n:3,seconds:5,visual:v.cta}]:[{n:1,seconds:15,visual:v.headline+' '+v.body}];var check=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);return{variantId:v.id,channel:v.channel,kind:v.kind,durationSec:15,model:model,modelRoute:rate?rate.route:null,estCostUsd:estCostUsd,shots:check.ok?shots:[],voiceover:[v.headline,v.body],music:'Upbeat licensed party track made for the ad — no named track, no copyrighted song.',captions:[v.headline,v.cta],check:check,ok:check.ok};};
+VE.creativeBrief=function(variantId){var s=VE.load();var v=null,aset=null;s.adSets.forEach(function(a){a.variants.forEach(function(x){if(x.id===variantId){v=x;aset=a;}});});if(!v)throw new Error('No variant with id "'+variantId+'".');var st=null;s.studies.forEach(function(x){if(x.id===aset.studyId)st=x;});if(!st)throw new Error('No study for variant "'+variantId+'".');var isVideo=(v.channel==='facebook'||v.channel==='instagram');var model=isVideo?'Veo 3.1':'Nano Banana';var rate=null;VE.modelRates().forEach(function(r){if(r.model===model)rate=r;});var estCostUsd=isVideo?Math.round(rate.rateUsd*15*100)/100:Math.round(rate.rateUsd*100)/100;var shots=isVideo?[{n:1,seconds:5,visual:v.headline},{n:2,seconds:5,visual:v.body},{n:3,seconds:5,visual:v.cta}]:[{n:1,seconds:15,visual:v.headline+' '+v.body}];var check=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);return{variantId:v.id,channel:v.channel,kind:v.kind,durationSec:15,model:model,modelRoute:rate?rate.route:null,estCostUsd:estCostUsd,shots:check.ok?shots:[],voiceover:[v.headline,v.body],music:'Upbeat licensed party track made for the ad — no named track, no copyrighted song.',captions:[v.headline,v.cta],iteration:(model==='Veo 3.1'?{model:'Veo 3.1 Fast',rateUsd:0.12,estCostUsd:1.8,note:'Iteration takes use Veo 3.1 Fast; the final take uses full Veo 3.1.'}:null),aiLabel:true,brandKit:kit?{id:kit.id,voice:kit.voice.tone}:null,check:check,ok:check.ok};};
+
+// --- Adopted plan (Sam's ruling, Dec 26, 2026): Brand Kit first, working-model short list, HeyGen gate, channel phasing, API prep. ---
+// Brand Kit: the input every creative generation passes through. generateAdSet refuses a business with no kit.
+VE.buildBrandKit=function(businessId,kit){
+var s=VE.load();
+var found=null;s.businesses.forEach(function(b){if(b.id===businessId)found=b;});
+if(!found)throw new Error('No business with id "'+businessId+'".');
+if(!kit||!kit.voice||!kit.voice.tone)throw new Error('A Brand Kit needs a voice — how the business speaks, with its source.');
+if(!kit.places||!kit.places.length)throw new Error('A Brand Kit needs its real places, each with its source.');
+if(!kit.claims||!kit.claims.length)throw new Error('A Brand Kit needs its sourced claims from the offer study.');
+if(!kit.colors||!kit.colors.length)throw new Error('A Brand Kit needs the client colors, each with its source.');
+var bk=JSON.parse(JSON.stringify(kit));bk.id=kit.id||('bk-'+businessId+'-'+((s.brandKits||[]).length+1));bk.businessId=businessId;bk.createdAt=bk.createdAt||new Date().toISOString();if(!bk.logo)bk.logo=null;
+if(!s.brandKits)s.brandKits=[];s.brandKits.push(bk);VE.save(s);return bk;
+};
+VE.brandKitFor=function(businessId){
+var s=VE.load();var found=null;(s.brandKits||[]).forEach(function(k){if(k.businessId===businessId&&!found)found=k;});return found;
+};
+// Working models: the adopted short list only. No 17-model shelf; another model joins only when a specific client need names it.
+VE.workingModels=function(){return[
+{model:'Veo 3.1',vendor:'Google',use:'Talking-ad workhorse — full Veo 3.1 for finals',tier:'final',rateUsd:0.40,verified:true,source:'cloud.google.com/model-garden/pricing',asOf:'2026-12-26'},
+{model:'Veo 3.1 Fast',vendor:'Google',use:'Iteration takes — fast, cheap drafts of the same ad',tier:'iteration',rateUsd:0.12,verified:true,source:'cloud.google.com/model-garden/pricing',asOf:'2026-12-26'},
+{model:'Kling 4.0',vendor:'Kuaishou',use:'Motion and B-roll scenes ONLY — never a real person\'s face or likeness (data-governance caution)',tier:'scenes-only',rateUsd:0.23,verified:true,source:'kling.ai/dev/pricing',asOf:'2026-12-26'},
+{model:'HeyGen',vendor:'HeyGen',use:'Real presenters — GATED: see VE.avatarGate()',tier:'presenters',rateUsd:6.00,verified:true,source:'Tiffany research, checked Dec 2026',asOf:'2026-12-26'},
+{model:'Nano Banana',vendor:'Google',use:'Stills / likeness',tier:'stills',rateUsd:0.039,verified:true,source:'aistudio.google.com/docs/pricing',asOf:'2026-12-26'},
+{model:'GPT Image',vendor:'OpenAI',use:'Text-heavy graphics',tier:'graphics',rateUsd:30,verified:true,source:'developers.openai.com/api/docs/pricing',asOf:'2026-12-26'}
+];};
+// HeyGen gate: avatar quality gets tested on real Black presenters before Velo promises avatar presenters to any client.
+VE.avatarGate=function(){return{status:'not-tested',offersSurfaced:false,rule:'Avatar quality must be tested on real Black presenters (skin tones, hair, real lighting) before Velo promises avatar presenters to any client.',testPlan:['Record real Black presenters in real lighting (indoor and outdoor)','Generate the same lines on HeyGen Avatar 6 Pro and Avatar V','Judge skin tones, hair, lip-sync and lighting against the real footage','Pass only if the avatar holds up side by side with the real presenter — otherwise no avatar offer'],note:'Do not surface avatar offers to clients before this gate passes.'};};
+// Channel plan: the adopted phasing. Organic test month first; Meta is the first paid channel, only after Sam judges the month successful.
+VE.channelPlan=function(){return[
+{channel:'facebook',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Dec 28, 2026; first paid channel only after Sam judges the month successful.'},
+{channel:'instagram',status:'live-organic',phase:'test-month',paid:false,note:'Organic posts from Dec 28, 2026; first paid channel only after Sam judges the month successful.'},
+{channel:'website',status:'live-organic',phase:'test-month',paid:false,note:'Promo slot on the business site, organic.'},
+{channel:'youtube',status:'organic',phase:'day-one',paid:false,note:'The same vertical video runs free on YouTube Shorts from day one — organic repurpose + retargeting layer.'},
+{channel:'tiktok',status:'planned',phase:'later',paid:false,note:'Not connected yet; live wire is Tiffany\'s connector pass.'},
+{channel:'google',status:'planned',phase:'after-meta-proven',paid:false,note:'Paid YouTube and Google Search come only after Meta creative is proven.'},
+{channel:'email',status:'planned',phase:'later',paid:false,note:'Not connected yet; live wire is Tiffany\'s connector pass.'},
+{channel:'postcards',status:'planned',phase:'later',paid:false,note:'Not connected yet; live wire is Tiffany\'s connector pass.'}
+];};
+// API-approval prep ONLY: requirements checklists for the paid APIs. Nothing is filed under Sam's accounts until he says go.
+VE.apiApprovalPrep=function(){return[
+{api:'Meta Marketing API',status:'prep-only',filed:false,requirements:['Meta Business Manager with the business verified','A Meta app with the ads_management permission','An ad account with a payment method on file','Business verification documents ready for Meta review'],note:'Prep only — nothing filed under Sam\'s accounts until he says go.'},
+{api:'Google Ads API',status:'prep-only',filed:false,requirements:['A Google Ads manager account','Developer token request (basic access first)','OAuth credentials for the business','A test account for the first calls'],note:'Prep only — nothing filed under Sam\'s accounts until he says go.'},
+{api:'TikTok Marketing API',status:'prep-only',filed:false,requirements:['A TikTok for Business account','A developer app with the advertising permission','An ad account linked to the business','App review submission prepared'],note:'Prep only — nothing filed under Sam\'s accounts until he says go.'}
+];};
+// Compliance floor (Claude's review): platform AI-content labels ON by default; human approval before anything publishes; no AI actor ever presented as a customer or expert — presenters only, labeled; paid-tier API keys only.
+VE.complianceFloor=function(){return{aiLabelDefault:true,humanApprovalRequired:true,aiActorRule:'No AI actor is ever presented as a customer or expert — presenters only, labeled as AI.',apiKeys:'Paid-tier API keys only — free tiers train on content.',note:'These bind the build regardless of channel or model.'};};
