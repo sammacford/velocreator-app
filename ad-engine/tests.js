@@ -2,7 +2,7 @@
    The engine keeps its store in localStorage (key velo-ad-engine-v1), so
    the suite saves the current store first, resets, runs, and restores it
    at the end — the seeded demo is untouched. Results render into #out. */
-(async function () {
+document.getElementById('out').textContent='CANARY 0 - file loaded';(async function () {document.getElementById('out').textContent='CANARY 1 - suite started';
    
   'use strict';
   var VE = window.VE;
