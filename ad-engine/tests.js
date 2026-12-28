@@ -181,6 +181,36 @@
     var daily = VE.groupOfficeDaily(biz.id, '2026-12-26');
     check('daily feed carries ads run, per-channel, signups, best performer', daily.adsRun === 0 && daily.signupsAttributed === 1 && daily.bestPerformer && daily.bestPerformer.adId === 'fb-a' && daily.perChannel.facebook.signups === 1, JSON.stringify(daily));
 
+    // --- Posts 20 rung cap (Step-25 finding V1: the ladder's 20/month, enforced in the scheduling path) ---
+    var prog20 = VE.createProgram(biz.id, { name: 'Test Cruise — Posts 20 program', inviteCode: 'test20', referralCode: 'test20', rung: 'posts-20', serviceChargeCents: 49900 });
+    var gen20 = VE.generateAdSet(study.id, fs.id, prog20.id, 'posts20-week');
+    function p20Month(ym) {
+      return VE.load().queue.filter(function (q) {
+        return q.adSetId === gen20.id && new Date(q.scheduledAt).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }).indexOf(ym) === 0;
+      }).length;
+    }
+    function seedP20(n, ym) {
+      var stp = VE.load();
+      for (var i = 0; i < n; i++) stp.queue.push({ id: 'q-p20-seed-' + ym + '-' + i, adSetId: gen20.id, businessId: biz.id, variantId: 'fb-a', channel: 'facebook', scheduledAt: ym + '-20T18:00:00.000Z', status: 'held', approved: false });
+      VE.save(stp);
+    }
+    VE.buildWeek(gen20.id, '2027-03-01');
+    check('posts-20: first week schedules 7 in March', p20Month('2027-03') === 7, String(p20Month('2027-03')));
+    seedP20(6, '2027-03');
+    check('posts-20: seeded March count stands at 13', p20Month('2027-03') === 13, String(p20Month('2027-03')));
+    var week20 = VE.buildWeek(gen20.id, '2027-03-08');
+    check('posts-20: the 20th post in a month is allowed — a week landing exactly on the cap schedules', week20.length === 7 && p20Month('2027-03') === 20, String(p20Month('2027-03')));
+    var capErr = null;
+    try { VE.buildWeek(gen20.id, '2027-03-15'); } catch (e) { capErr = e; }
+    check('posts-20: the 21st post in the same month is refused', !!capErr);
+    check('posts-20: the refusal names the cap and the count in plain words', !!capErr && capErr.message.indexOf('Posts 20') !== -1 && capErr.message.indexOf('20 scheduled posts') !== -1 && capErr.message.indexOf('already has 20 posts scheduled in March 2027') !== -1 && capErr.message.indexOf('Nothing was scheduled') !== -1, capErr && capErr.message);
+    check('posts-20: a refused week schedules nothing — March still stands at 20', p20Month('2027-03') === 20, String(p20Month('2027-03')));
+    var weekApr = VE.buildWeek(gen20.id, '2027-04-05');
+    check('posts-20: scheduling into the next month is allowed', weekApr.length === 7 && p20Month('2027-04') === 7, String(p20Month('2027-04')));
+    VE.buildWeek(gen.id, '2027-03-01'); VE.buildWeek(gen.id, '2027-03-08'); VE.buildWeek(gen.id, '2027-03-15'); VE.buildWeek(gen.id, '2027-03-22');
+    check('posts-20: other rungs are unaffected — the internal-rung program schedules 28 in March with no cap', VE.load().queue.filter(function (q) { return q.adSetId === gen.id && new Date(q.scheduledAt).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }).indexOf('2027-03') === 0; }).length === 28);
+    check('posts-20: the capped program count did not move while other rungs scheduled', p20Month('2027-03') === 20, String(p20Month('2027-03')));
+
     // --- Seed: the Cruise demo as committed ---
     var seedOk = false;
     var seed = null;

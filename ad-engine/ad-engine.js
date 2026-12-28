@@ -250,6 +250,30 @@ VE.approveAdSet=function(id){
 };
 
 /* ---------- 5. SCHEDULE ---------- */
+/* Calendar month (America/Chicago — the business's own calendar) a
+ * scheduled instant falls in, as 'YYYY-MM', plus its plain label. */
+function monthKeyOf(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return String(iso||'').slice(0,7);
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit'}).formatToParts(d);
+    var y='',m='';
+    parts.forEach(function(p){if(p.type==='year')y=p.value;if(p.type==='month')m=p.value;});
+    if(y&&m)return y+'-'+m;
+  }catch(e){}
+  return d.toISOString().slice(0,7);
+}
+var MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthLabelOf(key){var p=String(key).split('-');var n=MONTH_NAMES[parseInt(p[1],10)-1];return n?n+' '+p[0]:key;}
+/* The monthly post cap a program's rung carries, if any — read from
+ * the pricing ladder itself (VE.pricingLadder), never a second copy
+ * of the number. Only the Posts 20 rung carries one today. */
+function monthlyPostCap(prog){
+  if(!prog||typeof VE.pricingLadder!=='function')return null;
+  var rungs=VE.pricingLadder();
+  for(var i=0;i<rungs.length;i++)if(rungs[i].id===prog.rung&&rungs[i].postsPerMonth)return{cap:rungs[i].postsPerMonth,rungName:rungs[i].name};
+  return null;
+}
 VE.buildWeek=function(adSetId,mondayISO){
   var s=VE.load();
   var set=byId(s.adSets,adSetId);if(!set)throw new Error('No ad set with id "'+adSetId+'".');
@@ -258,6 +282,29 @@ VE.buildWeek=function(adSetId,mondayISO){
   function at(day,hour){var p=mondayISO.split('-');var base=Date.UTC(+p[0],+p[1]-1,+p[2],6,0,0);return new Date(base+day*86400000+hour*3600000).toISOString();}
   function vid(id){for(var i=0;i<set.variants.length;i++)if(set.variants[i].id===id)return set.variants[i];return null;}
   var plan=[{day:0,hour:9,channel:'website',variantId:'web-a'},{day:1,hour:18,channel:'facebook',variantId:'fb-a'},{day:2,hour:18,channel:'instagram',variantId:'ig-a'},{day:3,hour:18,channel:'facebook',variantId:'fb-b'},{day:4,hour:18,channel:'instagram',variantId:'ig-a'},{day:5,hour:11,channel:'facebook',variantId:'fb-a'},{day:6,hour:11,channel:'instagram',variantId:'ig-a'}];
+  /* Rung cap (Step-25 finding V1): a rung with a monthly post cap
+   * (Posts 20: 20 posts a month) is enforced HERE, in the scheduling
+   * path itself — the count is this program's queue entries already
+   * scheduled in each slot's calendar month, plus the slots this
+   * week would add. A week that would cross the cap is refused
+   * whole, in plain words naming the cap and the count, before
+   * anything is written — no partial week is ever scheduled.
+   * Programs on rungs without a cap are untouched. */
+  var prog=program(s,set.programId);
+  var capInfo=monthlyPostCap(prog);
+  if(capInfo){
+    var progOfSet={};s.adSets.forEach(function(a){progOfSet[a.id]=a.programId;});
+    var realCounts={};
+    s.queue.forEach(function(q){if(progOfSet[q.adSetId]===prog.id&&q.scheduledAt){var k0=monthKeyOf(q.scheduledAt);realCounts[k0]=(realCounts[k0]||0)+1;}});
+    var addedCounts={};
+    plan.forEach(function(p){
+      if(!vid(p.variantId))return;
+      var k=monthKeyOf(at(p.day,p.hour));
+      var real=realCounts[k]||0,added=addedCounts[k]||0;
+      if(real+added+1>capInfo.cap)throw new Error(capInfo.rungName+' includes '+capInfo.cap+' scheduled posts in a calendar month — the program "'+prog.name+'" already has '+real+' post'+(real===1?'':'s')+' scheduled in '+monthLabelOf(k)+(added?', and this week has already placed '+added+' more in that month':'')+', so the next post would cross the '+capInfo.cap+'-post cap. Nothing was scheduled.');
+      addedCounts[k]=added+1;
+    });
+  }
   var made=[];
   plan.forEach(function(p){
     var v=vid(p.variantId);if(!v)return;
