@@ -251,7 +251,7 @@
       if (missing.length) {
         inner += '<p>Generate an ad set once the business has ' + missing.join(' and ') + ' — nobody builds until the field is studied.</p>';
       } else {
-        inner += '<form id="genForm"><label for="campaignName">Campaign name</label><input type="text" id="campaignName" value="week-1"><p><button class="go" type="submit">Generate ad set</button></p></form><p id="genMsg" class="muted small"></p>';
+        inner += '<form id="genForm"><label for="campaignName">Campaign name</label><input type="text" id="campaignName" value="week-1"><p><label><input type="checkbox" id="spanishFirst"> Spanish-first brief — the creative is written Spanish-first, and the Eureka baseline checklist attaches to the brief</label></p><p><button class="go" type="submit">Generate ad set</button></p></form><p id="genMsg" class="muted small"></p>';
       }
       view.innerHTML = card('Ad sets', 'Copy variants plus creative direction, sized for Facebook Page, Instagram, and the promo slot on the business\'s own website.', inner);
       var genForm = document.getElementById('genForm');
@@ -274,7 +274,7 @@
               }
             });
           }
-          VE.generateAdSet(st.id, fs.id, program.id, document.getElementById('campaignName').value.trim() || 'week-1');
+          VE.generateAdSet(st.id, fs.id, program.id, document.getElementById('campaignName').value.trim() || 'week-1', { spanishFirst: document.getElementById('spanishFirst').checked });
         } catch (e) { msg.textContent = 'Could not generate: ' + e.message; return; }
         reload();
         render();
@@ -282,6 +282,11 @@
       return;
     }
     var inner2 = '<p>Ad set <strong>' + esc(s.name) + '</strong> — ' + (s.status === 'approved' ? '<span class="pill ok">Approved by Sam' + (s.approvedAt ? ' · ' + esc(s.approvedAt) : '') + '</span>' : '<span class="pill held">Draft — not approved. Nothing fires until Sam approves.</span>') + '</p>';
+    if (s.spanishFirst) {
+      inner2 += '<p><span class="pill ok">Spanish-first baseline</span> <span class="muted small">Creative written Spanish-first — the Spanish is the original, never a translation. Baseline checklist (Eureka take):</span></p><ul>' + ((s.spanishFirstBaseline && s.spanishFirstBaseline.checklist) || []).map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('') + '</ul>';
+    } else {
+      inner2 += '<p><button class="ghost" id="sfBtn" type="button">Mark this brief Spanish-first</button> <span class="muted small">Attaches the Eureka baseline checklist to the brief. Marking changes no status and no queue entry.</span></p><p id="sfMsg" class="muted small"></p>';
+    }
     inner2 += s.variants.map(function (v) {
       return '<div class="variant"><h4>' + esc(v.id) + ' · ' + esc(v.channel) + ' · ' + esc(v.kind) + ' ' + (v.check && v.check.ok ? '<span class="pill ok">check passed</span>' : '<span class="pill bad">check failed</span>') + '</h4>'
         + '<p><strong>' + esc(v.headline) + '</strong></p><p>' + esc(v.body) + '</p>'
@@ -297,6 +302,13 @@
     if (btn) btn.addEventListener('click', function () {
       try { VE.approveAdSet(s.id); }
       catch (e) { document.getElementById('approveMsg').textContent = 'Could not approve: ' + e.message; return; }
+      reload();
+      render();
+    });
+    var sfBtn = document.getElementById('sfBtn');
+    if (sfBtn) sfBtn.addEventListener('click', function () {
+      try { VE.markSpanishFirst(s.id); }
+      catch (e) { document.getElementById('sfMsg').textContent = 'Could not mark: ' + e.message; return; }
       reload();
       render();
     });

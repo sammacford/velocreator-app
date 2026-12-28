@@ -42,6 +42,17 @@ The engine's copy of the settled ladder — the same four rungs the app carries 
 3. **Campaigns** — $1,999/month + $175 per approved video (the creator nets $150), 3-month minimum; caps: 1 active brief per week, 1 revision round per video.
 4. **Premium** — $7,500/month, 6-month minimum, monthly prepay; creator fees at cost + 15% handling, with the creator budget funded upfront.
 
+## Spanish-first baseline (Eureka take, Dec 27, 2026)
+
+From the Eureka Virtual Services study: bilingual EN/ES is a **baseline, never a feature tier** — and the Spanish is native, not translated. A brief (ad set) can be marked Spanish-first, at generation (`VE.generateAdSet(..., { spanishFirst: true })`) or after the fact (`VE.markSpanishFirst`):
+
+- The Spanish creative is the **original** — written Spanish-first for native speakers, never translated from the English after the fact.
+- `VE.spanishFirstBaseline()` returns the standing checklist, and it **attaches to the brief itself** (`spanishFirstBaseline`), so it travels with the work: same offer and same verified claims in Spanish, the same `VE.checkCopy` gate, the offer's objection-handling points in Spanish, a native-Spanish human review before approval, and the same consent/approval discipline in Spanish as in English. (Eureka's own pages are silent on TCPA/DNC; Velo's baseline is not.)
+- `VE.creativeBrief` surfaces the standing: a variant whose set is marked carries `spanishFirst: true` and the checklist.
+- Marking changes **no status, no schedule, and no queue entry** — a held queue stays held (the suite pins this).
+
+**Human backup is a partner standing, not a build** (`VE.humanBackupPartner`): native-Spanish human review and hard-conversation handoff are served by a partner of the Eureka class (dedicated bilingual VA / answering service) under a separate agreement. The engine holds **no staffing machinery** — no recruiting, scheduling, or managing of human assistants.
+
 ## Hard rules (enforced in code by `VE.checkCopy`)
 
 A variant that fails the check cannot be approved, and the generator throws if its own copy fails. The rules:

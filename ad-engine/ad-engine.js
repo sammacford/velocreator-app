@@ -165,13 +165,54 @@ VE.checkCopy=function(st,text){
   return{ok:v.length===0,violations:v};
 };
 
+/* ---------- SPANISH-FIRST BASELINE (Eureka take, Dec 27, 2026) ----------
+ * From the Eureka Virtual Services study: bilingual EN/ES is a baseline,
+ * never a feature tier — every Eureka assistant is bilingual, and the
+ * Spanish is native, not translated. A brief (ad set) can be marked
+ * Spanish-first: its creative is written Spanish-first, as the original,
+ * and the baseline checklist below attaches to the brief itself so the
+ * standing travels with the work. The human side of the baseline is a
+ * PARTNER standing (VE.humanBackupPartner) — Velo builds no staffing
+ * machinery: no recruiting, scheduling, or managing of human assistants
+ * lives in this engine. */
+VE.spanishFirstBaseline=function(){return{
+id:'spanish-first-baseline',
+source:'Eureka Virtual Services study, Dec 27, 2026 — bilingual EN/ES as the baseline, never a feature tier.',
+rule:'A brief marked Spanish-first is written Spanish-first: the Spanish creative is the original, written for native speakers — never translated from the English after the fact.',
+checklist:[
+'Spanish copy is the original: written Spanish-first for native speakers, never translated from the English version after the fact.',
+'Bilingual is the baseline, not a tier: the Spanish version carries the same offer, the same verified claims, and the same care as the English — never a thinner second version.',
+'Every claim in the Spanish copy passes the same compliance check (VE.checkCopy) against the same verified study — no claim enters in Spanish that was not verified in the study.',
+'The brief carries the offer\u2019s objection-handling points in Spanish — the questions a prospect actually asks, with the approved answers — the script material a reader or caller needs, Spanish first.',
+'A native-Spanish human reviews the Spanish creative before the set can be approved — the human-backup partner standing (VE.humanBackupPartner). The review is a person, not a model pass.',
+'Consent, approval, and calling/texting discipline bind in Spanish exactly as in English: the same approval gate, the same forbidden list, the same opt-out standing — Spanish-first never means rules-second. (Eureka\u2019s own pages are silent on TCPA/DNC; Velo\u2019s baseline is not.)'
+],
+partnerStanding:'human-backup-partner'
+};};
+VE.humanBackupPartner=function(){return{
+standing:'partner-option',
+built:false,
+service:'Bilingual human backup: native-Spanish human review of Spanish-first creative, and a human handoff for the calls and conversations the system flags.',
+note:'PARTNER standing, not a build. Velo keeps no staffing machinery — no recruiting, scheduling, or managing of human assistants lives in this engine. The human tier is served by a partner of the Eureka class (dedicated bilingual VA / answering service) under a separate agreement, when a client\u2019s work needs it.'
+};};
+/* Mark an existing brief (ad set) Spanish-first. Attaches the baseline
+ * checklist to the set itself. Marking changes no status, no schedule,
+ * and no queue entry — a held queue stays held. */
+VE.markSpanishFirst=function(adSetId){
+  var s=VE.load();
+  var set=byId(s.adSets,adSetId);if(!set)throw new Error('No ad set with id "'+adSetId+'".');
+  set.spanishFirst=true;
+  set.spanishFirstBaseline=VE.spanishFirstBaseline();
+  VE.save(s);return set;
+};
+
 /* ---------- 4. CREATE (built against the field study) ---------- */
 VE.attribution=function(prog,variantId,channel,campaign,baseUrl){
   var q='ref='+encodeURIComponent(prog.referralCode||prog.id)+'&utm_source=velo&utm_medium='+encodeURIComponent(channel)+'&utm_campaign='+encodeURIComponent(campaign)+'&utm_content='+encodeURIComponent(variantId)+'&velo_program='+encodeURIComponent(prog.id)+'&velo_ad='+encodeURIComponent(variantId)+'&velo_channel='+encodeURIComponent(channel);
   var sep=String(baseUrl).indexOf('?')>=0?'&':'?';
   return{ref:prog.referralCode||prog.id,utm_source:'velo',utm_medium:channel,utm_campaign:campaign,utm_content:variantId,velo_program:prog.id,velo_ad:variantId,velo_channel:channel,link:baseUrl+sep+q};
 };
-VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
+VE.generateAdSet=function(studyId,fieldStudyId,programId,name,opts){
   var s=VE.load();
   var st=study(s,studyId);if(!st)throw new Error('No offer study with id "'+studyId+'".');
   var fs=fieldStudy(s,fieldStudyId);if(!fs)throw new Error('No field study with id "'+fieldStudyId+'" — nobody builds until the field is studied.');
@@ -192,7 +233,7 @@ VE.generateAdSet=function(studyId,fieldStudyId,programId,name){
   ];
   var bad=variants.filter(function(x){return !x.check.ok;});
   if(bad.length)throw new Error('Generated copy failed its own compliance check: '+bad.map(function(x){return x.id+': '+x.check.violations.join('; ');}).join(' | '));
-  var set={id:uid('as'),businessId:st.businessId,studyId:studyId,fieldStudyId:fieldStudyId,programId:programId,name:String(name||'Ad set 1'),status:'draft',createdAt:new Date().toISOString(),approvedAt:null,variants:variants};
+  var set={id:uid('as'),businessId:st.businessId,studyId:studyId,fieldStudyId:fieldStudyId,programId:programId,name:String(name||'Ad set 1'),status:'draft',createdAt:new Date().toISOString(),approvedAt:null,variants:variants,spanishFirst:!!(opts&&opts.spanishFirst),spanishFirstBaseline:(opts&&opts.spanishFirst)?VE.spanishFirstBaseline():null};
   set.brandKitId=bk.id;s.adSets.push(set);
   var b=business(s,st.businessId);if(b)b.status='creating';
   VE.save(s);return set;
@@ -368,7 +409,7 @@ VE.plannedChannels=function(){return[
 ];};
 VE.autopilotRules=function(){return{checkEveryDays:1,pauseAfterDays:7,pauseWhen:{signups:0,leads:0},remakeTop:2,requireApproval:true,note:'Nothing pauses, remakes, or posts on its own. Every action is a recommendation Sam approves.'};};
 VE.autopilotCheck=function(businessId){var r=VE.report(businessId);var s=VE.load();var rules=VE.autopilotRules();var posted={};s.queue.forEach(function(q){if(q.businessId===businessId&&q.status==='posted'){if(!posted[q.variantId]||q.scheduledAt<posted[q.variantId])posted[q.variantId]=q.scheduledAt;}});var top=null;r.perAd.forEach(function(a){if(posted[a.adId]&&(a.paidCents>0||a.signups>0)&&(!top||a.paidCents>top.paidCents))top=a;});var now=Date.now();var actions=r.perAd.map(function(a){var p=posted[a.adId];if(!p)return{adId:a.adId,channel:a.channel,action:'keep',reason:'Not posted yet — no signal.'};var days=Math.floor((now-Date.parse(p))/86400000);if(a===top)return{adId:a.adId,channel:a.channel,action:'remake',reason:'Top ad by revenue ($'+(a.paidCents/100).toFixed(2)+') — make '+rules.remakeTop+' new versions of it. Needs Sam approval.'};if(a.signups===0&&a.leads===0&&days>=rules.pauseAfterDays)return{adId:a.adId,channel:a.channel,action:'pause',reason:'Posted '+days+' days with no signups and no leads — recommend pausing. Needs Sam approval.'};return{adId:a.adId,channel:a.channel,action:'keep',reason:'Posted '+days+' days, '+a.signups+' signup(s), '+a.leads+' lead(s).'};});return{businessId:businessId,checkedAt:new Date().toISOString(),rules:rules,actions:actions};};
-VE.creativeBrief=function(variantId){var s=VE.load();var v=null,aset=null;s.adSets.forEach(function(a){a.variants.forEach(function(x){if(x.id===variantId){v=x;aset=a;}});});if(!v)throw new Error('No variant with id "'+variantId+'".');var st=null;s.studies.forEach(function(x){if(x.id===aset.studyId)st=x;});if(!st)throw new Error('No study for variant "'+variantId+'".');var isVideo=(v.channel==='facebook'||v.channel==='instagram');var model=isVideo?'Veo 3.1':'Nano Banana';var rate=null;VE.modelRates().forEach(function(r){if(r.model===model)rate=r;});var estCostUsd=isVideo?Math.round(rate.rateUsd*15*100)/100:Math.round(rate.rateUsd*100)/100;var shots=isVideo?[{n:1,seconds:5,visual:v.headline},{n:2,seconds:5,visual:v.body},{n:3,seconds:5,visual:v.cta}]:[{n:1,seconds:15,visual:v.headline+' '+v.body}];var check=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);var kit=VE.brandKitFor(st.businessId);return{variantId:v.id,channel:v.channel,kind:v.kind,durationSec:15,model:model,modelRoute:rate?rate.route:null,estCostUsd:estCostUsd,shots:check.ok?shots:[],voiceover:[v.headline,v.body],music:'Upbeat licensed party track made for the ad — no named track, no copyrighted song.',captions:[v.headline,v.cta],iteration:(model==='Veo 3.1'?{model:'Veo 3.1 Fast',rateUsd:0.12,estCostUsd:1.8,note:'Iteration takes use Veo 3.1 Fast; the final take uses full Veo 3.1.'}:null),aiLabel:true,brandKit:kit?{id:kit.id,voice:kit.voice.tone}:null,check:check,ok:check.ok};};
+VE.creativeBrief=function(variantId){var s=VE.load();var v=null,aset=null;s.adSets.forEach(function(a){a.variants.forEach(function(x){if(x.id===variantId){v=x;aset=a;}});});if(!v)throw new Error('No variant with id "'+variantId+'".');var st=null;s.studies.forEach(function(x){if(x.id===aset.studyId)st=x;});if(!st)throw new Error('No study for variant "'+variantId+'".');var isVideo=(v.channel==='facebook'||v.channel==='instagram');var model=isVideo?'Veo 3.1':'Nano Banana';var rate=null;VE.modelRates().forEach(function(r){if(r.model===model)rate=r;});var estCostUsd=isVideo?Math.round(rate.rateUsd*15*100)/100:Math.round(rate.rateUsd*100)/100;var shots=isVideo?[{n:1,seconds:5,visual:v.headline},{n:2,seconds:5,visual:v.body},{n:3,seconds:5,visual:v.cta}]:[{n:1,seconds:15,visual:v.headline+' '+v.body}];var check=VE.checkCopy(st,v.headline+' '+v.body+' '+v.cta);var kit=VE.brandKitFor(st.businessId);return{variantId:v.id,channel:v.channel,kind:v.kind,durationSec:15,model:model,modelRoute:rate?rate.route:null,estCostUsd:estCostUsd,shots:check.ok?shots:[],voiceover:[v.headline,v.body],music:'Upbeat licensed party track made for the ad — no named track, no copyrighted song.',captions:[v.headline,v.cta],iteration:(model==='Veo 3.1'?{model:'Veo 3.1 Fast',rateUsd:0.12,estCostUsd:1.8,note:'Iteration takes use Veo 3.1 Fast; the final take uses full Veo 3.1.'}:null),aiLabel:true,brandKit:kit?{id:kit.id,voice:kit.voice.tone}:null,spanishFirst:!!(aset&&aset.spanishFirst),spanishFirstChecklist:(aset&&aset.spanishFirst)?VE.spanishFirstBaseline().checklist:null,check:check,ok:check.ok};};
 
 // --- Adopted plan (Sam's ruling, Dec 26, 2026): Brand Kit first, working-model short list, HeyGen gate, channel phasing, API prep. ---
 // Brand Kit: the input every creative generation passes through. generateAdSet refuses a business with no kit.
