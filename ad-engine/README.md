@@ -33,6 +33,15 @@ Store key: `velo-ad-engine-v1` (localStorage). Collections: `businesses`, `progr
 - **Queue entry**: `scheduleId`, `businessId`, `adSetId`, `variantId`, `channel`, `payload`, `scheduledAt`, `status`, `connector`.
 - **Tendwell record**: `kind` (`lead`/`signup`/`payment`), `tendwellId`/`transactionId`, `programId`, `adId`, `channel`, `source`, `syncedAt`; payments carry `amountCents` and Stripe `status`.
 
+## Pricing ladder (`VE.pricingLadder`)
+
+The engine's copy of the settled ladder — the same four rungs the app carries on its Home page; the two must never disagree.
+
+1. **Commission** — $0 upfront. Creators earn 30% of verified collected revenue, Velo Creator earns 10%, up to 6 months per customer (12 on annual plans). A Friend Anytime's existing creator terms are grandfathered exactly as they stand.
+2. **Posts 20** — $499/month: 20 managed posts a month for one business. Content is scheduled and posted by Velo Creator's system (this engine), and results are tracked like every other program. Added Dec 27, 2026 on Sam's approval of the competitor-study recommendations; it sits below Campaigns and above Commission. No creator is engaged at this rung — the creator-use hold stands regardless: programs stand up at $0 and no creator recruitment or invites happen until a business makes money.
+3. **Campaigns** — $1,999/month + $175 per approved video (the creator nets $150), 3-month minimum; caps: 1 active brief per week, 1 revision round per video.
+4. **Premium** — $7,500/month, 6-month minimum, monthly prepay; creator fees at cost + 15% handling, with the creator budget funded upfront.
+
 ## Hard rules (enforced in code by `VE.checkCopy`)
 
 A variant that fails the check cannot be approved, and the generator throws if its own copy fails. The rules:

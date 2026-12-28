@@ -416,3 +416,14 @@ VE.apiApprovalPrep=function(){return[
 ];};
 // Compliance floor (Claude's review): platform AI-content labels ON by default; human approval before anything publishes; no AI actor ever presented as a customer or expert — presenters only, labeled; paid-tier API keys only.
 VE.complianceFloor=function(){return{aiLabelDefault:true,humanApprovalRequired:true,aiActorRule:'No AI actor is ever presented as a customer or expert — presenters only, labeled as AI.',apiKeys:'Paid-tier API keys only — free tiers train on content.',note:'These bind the build regardless of channel or model.'};};
+
+// --- Pricing ladder (Sam, Dec 17, 2026 — settled in the lane record; the Posts 20
+// rung added Dec 27, 2026 on Sam's approval of the competitor-study recommendations).
+// This is the engine's copy of the same ladder the app carries on its Home page —
+// the two must never disagree. Existing rungs' prices and terms do not move. ---
+VE.pricingLadder=function(){return[
+{id:'commission',name:'Commission',position:1,priceCents:0,upfrontCents:0,creatorSharePct:30,veloSharePct:10,windowMonths:6,windowMonthsAnnual:12,note:'$0 upfront. Creators earn 30% of verified collected revenue and Velo Creator earns 10%, up to 6 months per customer (12 on annual plans). A Friend Anytime\u2019s existing creator terms are grandfathered exactly as they stand.'},
+{id:'posts-20',name:'Posts 20',position:2,priceCents:49900,unit:'month',postsPerMonth:20,businesses:1,note:'$499/month: 20 managed posts a month for one business. Content is scheduled and posted by Velo Creator\u2019s system, and results are tracked like every other program.'},
+{id:'campaigns',name:'Campaigns',position:3,priceCents:199900,unit:'month',perVideoCents:17500,creatorPerVideoCents:15000,minMonths:3,note:'$1,999/month + $175 per approved video (the creator nets $150). 3-month minimum; caps: 1 active brief per week, 1 revision round per video.'},
+{id:'premium',name:'Premium',position:4,priceCents:750000,unit:'month',minMonths:6,handlingPct:15,note:'$7,500/month, 6-month minimum, monthly prepay. Creator fees at cost + 15% handling, with the creator budget funded upfront.'}
+];};
